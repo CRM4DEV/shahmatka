@@ -3,25 +3,25 @@ import { AreaIcon, BalconyIcon } from "../../icons";
 
 const Flat = (props) => {
   return (
-    <div className="flat" style={{ background: `${props.statusColor}`}} id={props.id}>
+    <div className="flat" id={props.id}>
       <div className="flat-top d-flex a-center j-center">
         <div className="flat-sale flat-top_detail">
-          <p>{props.sale}%</p>
+          <p>{props.discount ? "+" : "-"}</p>
         </div>
         <div className="flat-elem flat-top_detail">
-          <p>{props.elem}</p>
+          <p>{props.secondariness}</p>
         </div>
         <div className="flat-rooms flat-top_detail">
-          <p>{props.rooms}</p>
+          <p>{props.room_amount}</p>
         </div>
-        <div className="flat-number flat-top_detail">
-          <p>{props.number}</p>
+        <div className="flat-number flat-top_detail" style={{ backgroundColor: `${props.number_color}` }}>
+          <p>№ {props.number}</p>
         </div>
       </div>
-      <div className="flat-client">
+      <div className="flat-client d-flex j-center a-center">
         <p>{props.client}</p>
       </div>
-      <div className="flat-status"></div>
+      <div className="flat-status" style={{ backgroundColor: `${props.bar_color}` }}></div>
       <div className="flat-details">
         <div className="flat-area flat-detail d-flex a-center">
           <img src={AreaIcon} alt="" />
@@ -56,5 +56,7 @@ const Flat = (props) => {
     </div>
   );
 };
+
+// style={{ background: `${props.statusColor}`}}
 
 export default Flat;

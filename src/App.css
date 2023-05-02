@@ -2,7 +2,6 @@
 
 body {
   margin: 0;
-  overflow-x: hidden;
   font-family: 'Ubuntu', sans-serif !important;
 }
 
@@ -101,6 +100,10 @@ input {
 
 .no-pointer {
   pointer-events: none;
+}
+
+.w-full{
+  width: 100%;
 }
 
 /* OptionActions */
@@ -379,10 +382,19 @@ input {
   padding: 20px 0;
 }
 
+.flat_label{
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 10px;
+  color: #63707A;
+}
+
 .flat {
+  min-width: 176px;
+  max-width: 176px;
+  margin-bottom: 12px;
   border-radius: 4px;
   box-shadow: 1px 1px 30px 0px #1B272F0D;
-
 }
 
 .flat-top {
@@ -406,11 +418,10 @@ input {
 
 .flat-number {
   color: white;
-  border: 1px solid #1C61EA;
-  background-color: #1C61EA;
 }
 
 .flat-client {
+  height: 40px;
   text-align: center;
   font-size: 14px;
   font-weight: 600;
@@ -419,6 +430,11 @@ input {
   text-align: center;
   color: #1B272F;
   margin-bottom: 2px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  text-overflow: ellipsis;
 }
 
 .flat-status {
@@ -482,10 +498,11 @@ input {
 }
 
 .board-elements {
-  width: 85%;
+  overflow: scroll;
 }
-
-.board-flats,
+.flat_column{
+  gap: 12px;
+}
 .board-flats_num {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -669,4 +686,26 @@ input {
   letter-spacing: 0em;
   text-align: left;
   padding-left: 8px;
+}
+
+.board-coefficients{
+  gap: 12px;
+}
+
+.coefficient{
+  min-width: 176px;
+}
+
+.total_elem{
+  min-width: 176px;
+  max-width: 176px;
+}
+
+.total_verticals{
+  gap: 12px;
+}
+
+.total_verticals .vertical{
+  min-width: 176px;
+  max-width: 176px;
 }
