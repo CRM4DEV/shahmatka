@@ -36,11 +36,10 @@ const Filters = (props) => {
       title: "Настроить шахматку",
     },
   ]);
-
   return (
     <div className="filters d-flex a-center">
       <Actions actions={actions} />
-      <Select selected="Вид заявки" types={props.settingTypes} type={props.settingType} />
+      <Select selected="Вид заявки" selectedId={props.selectedId} setSelectedId={props.setSelectedId} types={props.settingTypes} type={props.settingType} />
       <Filter onClikcOpen={props.onClikcOpen} />
       <ShowLegend onClickShowLegend={props.onClickShowLegend} />
       <Kp />

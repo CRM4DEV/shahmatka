@@ -390,8 +390,8 @@ input {
 }
 
 .flat {
-  min-width: 176px;
-  max-width: 176px;
+  min-width: 190px;
+  max-width: 190px;
   margin-bottom: 12px;
   border-radius: 4px;
   box-shadow: 1px 1px 30px 0px #1B272F0D;
@@ -420,11 +420,14 @@ input {
   color: white;
 }
 
+.bold{
+  font-weight: 600;
+}
+
 .flat-client {
   height: 40px;
   text-align: center;
   font-size: 14px;
-  font-weight: 600;
   line-height: 20px;
   letter-spacing: 0em;
   text-align: center;
@@ -440,7 +443,6 @@ input {
 .flat-status {
   height: 4px;
   width: 100%;
-  background-color: #A51CEA;
 }
 
 .flat-details {
@@ -693,12 +695,12 @@ input {
 }
 
 .coefficient{
-  min-width: 176px;
+  min-width: 190px;
 }
 
 .total_elem{
-  min-width: 176px;
-  max-width: 176px;
+  min-width: 190px;
+  max-width: 190px;
 }
 
 .total_verticals{
@@ -706,6 +708,6 @@ input {
 }
 
 .total_verticals .vertical{
-  min-width: 176px;
-  max-width: 176px;
+  min-width: 190px;
+  max-width: 190px;
 }

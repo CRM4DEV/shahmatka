@@ -5,18 +5,18 @@ import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Select = (props) => {
+  console.log(props.setSelectedId)
   const [select, setSelect] = useState(false);
-  const [selectedId, setSelectedId] = useState("");
   const [selectedValue, setSelectedValue] = useState("");
 
   const handleClick = (e) => {
     setSelectedValue(e);
-    setSelectedId(e);
+    props.setSelectedId(e);
   };
 
   useEffect(() => {
     props.types?.map((type) =>
-      type === props.type ? setSelectedId(type) : null
+      type === props.type ? props.setSelectedId(type) : null
     );
 
     props.types?.map((type) =>
@@ -27,7 +27,7 @@ const Select = (props) => {
   return (
     <div className="selectAction selectAction2">
       <div
-        id={selectedId}
+        id={props.selectedId}
         className={
           selectedValue
             ? "selectAction-main flex a-center selected-bg"
@@ -47,7 +47,7 @@ const Select = (props) => {
             className="downIcon"
             onClick={() => {
               setSelectedValue();
-              setSelectedId("");
+              props.setSelectedId("");
             }}
           />
         ) : (

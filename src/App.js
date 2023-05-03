@@ -7,6 +7,8 @@ import Settings from "./settings/Settings";
 function App() {
   const [data, setData] = useState([])
   const [cards, setCards] = useState([]);
+  const [selectedId, setSelectedId] = useState("");
+
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
 
   useEffect(() => {
@@ -37,7 +39,7 @@ function App() {
   }, []);
   return (
     <div className="App">
-      <Settings />
+      <Settings selectedId={selectedId} setSelectedId={setSelectedId} />
       <Board max_floor={data.max_floor} min_floor={data.min_floor} max_on_floor={data.max_on_floor} cards={cards} column_names={data.column_names} coefficients={data.coefficients} total_coefficient={data.total_coefficient} total_base_cost={data.total_base_cost} totals={data.totals} />
     </div>
   );

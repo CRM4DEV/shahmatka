@@ -5,7 +5,7 @@ import Filters from "./Filters/Filters";
 import Legend from "./Legend/Legend";
 import Others from "./Others/Others";
 
-const Settings = () => {
+const Settings = (props) => {
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160"
   const [openChoice, setOpenChoice] = useState(false);
   const [settingsData, setSettingsData] = useState([]);
@@ -82,6 +82,8 @@ const Settings = () => {
   return (
     <div className="settings">
       <Filters
+        selectedId={props.selectedId}
+        setSelectedId={props.setSelectedId}
         onClikcOpen={setOpen}
         onClickShowLegend={setShowLegend}
         settingTypes={settingsData.types}
