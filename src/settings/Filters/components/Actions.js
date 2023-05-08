@@ -5,7 +5,6 @@ import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 
 const Actions = (props) => {
   const [select, setSelect] = useState(false);
-
   return (
     <div className="selectAction">
       <div
@@ -25,16 +24,16 @@ const Actions = (props) => {
           select ? "selectAction-options" : "selectAction-options d-none"
         }
       >
-        {props.actions.map((action) => (
+        {props.actions?.map((action) => (
           <div
             className="selectAction-option"
-            id={action.id}
-            key={action.id}
+            id={action.target_id}
+            key={action.target_id}
             onClick={() => {
               setSelect(false)
             }}
           >
-            <p>{action.title}</p>
+            <p>{action.name}</p>
           </div>
         ))}
       </div>

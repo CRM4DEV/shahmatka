@@ -1,5 +1,6 @@
 import axios from "axios";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
+import { act } from "react-dom/test-utils";
 import Choices from "./Choices/Choices";
 import Filters from "./Filters/Filters";
 import Legend from "./Legend/Legend";
@@ -12,6 +13,7 @@ const Settings = (props) => {
   const [filtersData, setFiltersData] = useState([]);
   const [objectsData, setObjectsData] = useState([]);
   const [legendData, setLegendData] = useState([]);
+  const [actionsData, setActionsData] = useState([]);
   const [legend, setLegend] = useState();
 
   const setOpen = () => {
@@ -79,15 +81,54 @@ const Settings = (props) => {
       })
   }, []);
 
+  // Actions Api
+  useEffect(() => {
+    const body = {
+      district: "a8e3c2c7-4917-11e8-8321-00155d000276",
+      object: "c0306829-4919-11e8-8321-00155d000276",
+      section: "c528c3c7-491b-11e8-8321-00155d000276"
+    };
+    const api = `https://prog1.4dev.app/api/hs/restapi_v1/chess/actions`
+    axios.post(api, body, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      }
+    })
+      .then(res => {
+        setActionsData(res.data);
+      })
+  }, []);
+
+  // Post request for type changing
+  const handleType = async (e) => {
+    try {
+      await axios.post('https://prog1.4dev.app/api/hs/restapi_v1/chess/settings', {
+        type: e
+      },
+        {
+          headers: {
+            Authorization: `${token}`
+          }
+        });
+      setSettingsData({ ...settingsData, type: e })
+      props.setSelectedId(e)
+    } catch (error) {
+      // Handle the error
+      console.error(error);
+    }
+  };
+
   return (
     <div className="settings">
       <Filters
         selectedId={props.selectedId}
-        setSelectedId={props.setSelectedId}
+        onClick={handleType}
         onClikcOpen={setOpen}
         onClickShowLegend={setShowLegend}
         settingTypes={settingsData.types}
         settingType={settingsData.type}
+        actions={actionsData}
       />
       <div className={openChoice ? "" : "d-none"}>
         <Choices open={openChoice} {...objectsData} />
@@ -98,4 +139,4 @@ const Settings = (props) => {
   );
 };
 
-export default Settings;
+export default memo(Settings);

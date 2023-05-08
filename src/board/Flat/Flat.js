@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { AreaIcon, BalconyIcon } from "../../icons";
+// import { AreaIcon, BalconyIcon } from "../../icons";
 
 const Flat = (props) => {
   const [color, setColor] = useState(props.bar_color)
@@ -20,7 +20,7 @@ const Flat = (props) => {
   }, [color]);
 
   return (
-    <div className="flat" id={props.id} style={{ background: `${color}` }}>
+    <div className="flat" id={props.id} style={{ background: `${color}` }} onClick={props.onClick}>
       <div className="flat-top d-flex a-center j-center">
         <div className="flat-sale flat-top_detail">
           <p>{props.discount ? "+" : "-"}</p>

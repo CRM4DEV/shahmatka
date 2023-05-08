@@ -1,9 +1,34 @@
-import React from "react";
+import React, { useEffect, useState, memo } from "react";
 import Flat from "./Flat/Flat";
-// import BoardElement from "./BoardElement";
+import BoardElement from "./BoardElement";
+import axios from "axios";
 
 const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coefficients, total_coefficient, total_base_cost, totals }) => {
-  console.log("totals", totals)
+  const [asideData, setAsideData] = useState();
+  const [showDetails, setShowDetails] = useState(false)
+
+  // Static data
+  const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
+  const asideBody = { id: "bda7c09b-bc53-11ea-a221-00155d000d0b" };
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+  };
+
+  // Aside POST
+  useEffect(() => {
+    axios
+      .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/aside", asideBody, {
+        headers,
+      })
+      .then((response) => {
+        setAsideData(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
+
   return (
     <div className="board">
       <div className="full-board d-flex">
@@ -46,7 +71,7 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
                         }
                       </div>
                       <div className="flat_column d-flex">
-                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} {...elem} />)}
+                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} {...elem} onClick={() => setShowDetails(!showDetails)} />)}
                         <div className="total_elem d-flex column a-center j-center">
                           {totals.horizontal &&
                             totals.horizontal?.map((elem, index) => (
@@ -81,9 +106,9 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
           </div>
         </div>
       </div>
-      {/* <BoardElement /> */}
+      {showDetails && <BoardElement {...asideData} />}
     </div >
   );
 };
 
-export default Board;
+export default memo(Board);

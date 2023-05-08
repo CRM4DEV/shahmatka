@@ -3,7 +3,8 @@ import { KpIcon } from "../icons";
 import { Menu } from "../icons";
 import { Copy } from "../icons";
 
-const BoardElement = () => {
+const BoardElement = (asideData) => {
+  console.log(asideData)
   return (
     <div className="element">
       <div className="element-overview_info d-flex">
@@ -17,25 +18,21 @@ const BoardElement = () => {
         </div>
         <div className="element-details">
           <h6 className="element-name">
-            ЖК "Знаменский", ГП1, Подъезд 3, квартира №17
+            {asideData?.name}
           </h6>
           <div className="element-status d-flex a-center">
             <h6>Статус:</h6>
-            <p>Забронировано</p>
+            <p>{asideData?.status}</p>
           </div>
           <div className="element-actions d-flex a-center">
-            <button className="element-action" id="rent">
-              Бронь
-            </button>
-            <button className="element-action" id="mortgage">
-              Ипотека
-            </button>
-            <button className="element-action" id="deal">
-              Договор
-            </button>
+            {asideData?.buttons?.map((btn) =>
+              <button className="element-action" id={btn.value}>
+                {btn.label}
+              </button>
+            )}
             <div className="kp-buttons d-flex a-center">
               <button className="kb_button d-flex a-center" id="form_kp">
-                <img src={KpIcon} alt="" /> <p> КП</p>
+                <img src={KpIcon} alt="" /> <p></p>
               </button>
               <button className="kb_button d-flex a-center" id="add_kp">
                 <img src={KpIcon} alt="" /> <p> КП</p>
@@ -45,7 +42,7 @@ const BoardElement = () => {
         </div>
       </div>
       <div className="element-body">
-        <div className="element-status_line"></div>
+        <div className="element-status_line" style={{ background: `${asideData?.bar_color}` }}></div>
         <div className="element-tabs_settings d-flex a-center j-between">
           <div className="element-tabs d-flex a-center">
             <button className="element-tab">Объект</button>
