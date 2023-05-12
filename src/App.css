@@ -525,6 +525,7 @@ input {
   height: 100vh;
   padding: 24px;
   background-color: white;
+  overflow-y: scroll;
   box-shadow: 1px 1px 30px 0px #1B272F0D;
 }
 
@@ -546,7 +547,7 @@ input {
 
 .element-details .element-name {
   font-size: 14px;
-  width: 60%;
+  width: 100%;
   font-weight: 600;
   line-height: 20px;
   letter-spacing: 0em;
@@ -643,7 +644,7 @@ input {
 }
 
 .element-object_information {
-  padding-bottom: 16px;
+  padding: 16px 0;
   border-bottom: 1px solid #D9D9D9;
 }
 
@@ -671,7 +672,7 @@ input {
   grid-gap: 20px;
 }
 
-.element-object_information .element-object_details .element-object_detail .element-object_detail_title {
+.element-object_information .element-object_detail .element-object_detail_title {
   color: #63707A;
   font-size: 14px;
   font-weight: 400;
@@ -680,7 +681,7 @@ input {
   text-align: left;
 }
 
-.element-object_information .element-object_details .element-object_detail .element-object_detail_info {
+.element-object_information .element-object_detail .element-object_detail_info {
   color: #0A0501;
   font-size: 14px;
   font-weight: 400;
@@ -710,4 +711,57 @@ input {
 .total_verticals .vertical{
   min-width: 190px;
   max-width: 190px;
+}
+
+.element_description{
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0em;
+  text-align: left;
+}
+
+.discount{
+  border: 1px solid #D7DBDF;
+  background:#F8F8F9; 
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.discount_name{
+  width: 80%;
+}
+
+.discount_size{
+  width: 20%;
+}
+
+.element_deal-info .element-object_detail{
+  margin-bottom: 16px;
+}
+
+.active-tab{
+  color: #63707A !important;
+  border-bottom: 1px solid #63707A !important;
+}
+
+.table{
+  overflow: scroll;
+}
+
+.table_names, .table_values{
+  width: fit-content;
+}
+
+.table_name{
+  padding: 8px 12.5px;
+  width: 140px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #D7DBDF;
+  background-color: #F8F8F9;
+  font-size: 14px;  
+  word-break: break-all;
 }

@@ -1,6 +1,5 @@
 import axios from "axios";
 import React, { useState, useEffect, memo } from "react";
-import { act } from "react-dom/test-utils";
 import Choices from "./Choices/Choices";
 import Filters from "./Filters/Filters";
 import Legend from "./Legend/Legend";
@@ -124,6 +123,7 @@ const Settings = (props) => {
       <Filters
         selectedId={props.selectedId}
         onClick={handleType}
+        onClickHandleType={props.handleType}
         onClikcOpen={setOpen}
         onClickShowLegend={setShowLegend}
         settingTypes={settingsData.types}

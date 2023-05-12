@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import Actions from "./components/Actions";
 import Filter from "./components/Filter";
 import Kp from "./components/Kp";
@@ -9,7 +9,7 @@ const Filters = (props) => {
   return (
     <div className="filters d-flex a-center">
       <Actions actions={props.actions} />
-      <Select selected="Вид заявки" selectedId={props.selectedId} onClick={props.onClick} types={props.settingTypes} type={props.settingType} />
+      <Select selected="Вид заявки" selectedId={props.selectedId} onClick={props.onClick} types={props.settingTypes} type={props.settingType} onClickHandleType={props.onClickHandleType} />
       <Filter onClikcOpen={props.onClikcOpen} />
       <ShowLegend onClickShowLegend={props.onClickShowLegend} />
       <Kp />

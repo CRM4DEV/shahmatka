@@ -1,11 +1,14 @@
-import React, { useEffect, useState, memo } from "react";
+import React, { useState, memo } from "react";
 import Flat from "./Flat/Flat";
 import BoardElement from "./BoardElement";
 import axios from "axios";
 
 const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coefficients, total_coefficient, total_base_cost, totals }) => {
   const [asideData, setAsideData] = useState();
-  const [showDetails, setShowDetails] = useState(false)
+  const [asideObject, setAsideObject] = useState();
+  const [asideAd, setAsideAd] = useState();
+  const [showDetails, setShowDetails] = useState(false);
+  const [activeTab, setActiveTab] = useState(0);
 
   // Static data
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
@@ -15,9 +18,10 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
     "Content-Type": "application/json",
   };
 
-  // Aside POST
-  useEffect(() => {
-    axios
+  // POST requests
+  const handleAside = async () => {
+    // ASIDE POST REQUEST
+    await axios
       .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/aside", asideBody, {
         headers,
       })
@@ -27,7 +31,31 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
       .catch((error) => {
         console.log(error);
       });
-  }, []);
+
+    // ASIDE_OBJECT POST REQUEST
+    await axios
+      .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_object", asideBody, {
+        headers,
+      })
+      .then((response) => {
+        setAsideObject(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+
+    // ASIDE_AD POST REQUEST
+    await axios
+      .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_ad", asideBody, {
+        headers,
+      })
+      .then((response) => {
+        setAsideAd(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   return (
     <div className="board">
@@ -71,7 +99,7 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
                         }
                       </div>
                       <div className="flat_column d-flex">
-                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} {...elem} onClick={() => setShowDetails(!showDetails)} />)}
+                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} {...elem} onClick={() => { setShowDetails(true); handleAside() }} />)}
                         <div className="total_elem d-flex column a-center j-center">
                           {totals.horizontal &&
                             totals.horizontal?.map((elem, index) => (
@@ -106,7 +134,7 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
           </div>
         </div>
       </div>
-      {showDetails && <BoardElement {...asideData} />}
+      {showDetails && <BoardElement setShowDetails={setShowDetails} isActive={activeTab} onClick={setActiveTab} {...asideData} {...asideObject} {...asideAd} />}
     </div >
   );
 };

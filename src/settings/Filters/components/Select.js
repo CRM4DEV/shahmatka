@@ -11,6 +11,7 @@ const Select = (props) => {
   const handleClick = (e) => {
     setSelectedValue(e);
     props.onClick(e);
+    props.onClickHandleType(e)
   };
 
   useEffect(() => {
