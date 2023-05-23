@@ -6,9 +6,14 @@ import Settings from "./settings/Settings";
 import Table from "./table/Table";
 
 function App() {
+  // --- States and variables
+  // 1.State that holds whole data that I get from post request.
   const [data, setData] = useState([]);
+  // 2. State where I use to put selected view type of Shahmatka
   const [selectedId, setSelectedId] = useState();
+  // 3. Variable with token value for Authorization token
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
+  // 4. Data that I use as a body in POST request for getting the data
   const [postData, setPostData] = useState({
     district: "a8e3c2c7-4917-11e8-8321-00155d000276",
     object: "c0306829-4919-11e8-8321-00155d000276",
@@ -18,15 +23,18 @@ function App() {
     without_secondary: true,
     only_primary_without_secondary: true,
   })
+  // 5.Variable that holds the header in POST request for getting the data
   const headers = {
     Authorization: `Bearer ${token}`,
     "Content-Type": "application/json",
   };
 
+  // Function that changes the type of view in postData
   const handleType = (e) => {
     setPostData({ ...postData, type: e })
   }
 
+  // POST request for getting the data from the /cards link.
   useEffect(() => {
     axios
       .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/cards", postData, {
@@ -39,8 +47,6 @@ function App() {
         console.log(error);
       });
   }, [postData]);
-
-  console.log(data.objects)
 
   return (
     <div className="App">

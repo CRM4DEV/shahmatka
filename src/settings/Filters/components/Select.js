@@ -5,6 +5,7 @@ import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Select = (props) => {
+  console.log(props.type)
   const [select, setSelect] = useState(false);
   const [selectedValue, setSelectedValue] = useState("");
 
@@ -14,11 +15,11 @@ const Select = (props) => {
     props.onClickHandleType(e)
   };
 
+  // Handling type of view authomaticaly when props.type changes
   useEffect(() => {
     props.types?.map((type) =>
-      type === props.type ? props.onClick(type) : null
+      type === props.type ? handleClick(type) : null
     );
-
     props.types?.map((type) =>
       type === props.type ? setSelectedValue(type) : null
     );

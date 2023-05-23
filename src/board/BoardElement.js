@@ -1,8 +1,5 @@
-import React from "react";
-import { KpIcon } from "../icons";
-import { Menu } from "../icons";
-import { Copy } from "../icons";
-// import { Pen } from "../icons";
+import React, { useState } from "react";
+import { KpIcon, Menu, Copy, Pen, Angle, Save, Phone } from "../icons";
 
 const BoardElement = (data) => {
   const tabs = [{
@@ -15,16 +12,28 @@ const BoardElement = (data) => {
     title: "Статистика",
     id: 2
   }]
+  console.log(data)
+  const [showDesc, setShowDesc] = useState(true)
+  const [editDesc, setEditDesc] = useState(false)
+  const [editPrice, setEditPrice] = useState(false)
+  const [openAts, setOpenAts] = useState(false)
+  const [atsNums, setAtsNums] = useState(["ats1", "ats2", "ats3"])
+
+  document.setATSFromJSON = (e) => {
+    setAtsNums(JSON.parse(e))
+  }
   return (
     <div className="element">
       <div className="element-overview_info d-flex">
         <div className="element-images">
-          <div className="element-img">
-            <img
-              src="https://psgroup.in/blog/wp-content/uploads/2020/12/photo-1560185127-6ed189bf02f4.jpeg"
-              alt=""
-            />
-          </div>
+          {data?.images?.map((img) =>
+            <div className="element-img" key={img}>
+              <img
+                src={img}
+                alt=""
+              />
+            </div>
+          )}
         </div>
         <div className="element-details">
           <div>
@@ -136,42 +145,59 @@ const BoardElement = (data) => {
               <div className="element-object_information">
                 <div className="element-title__action d-flex a-center j-between">
                   <h6>Описание</h6>
-                  <button className="copy">
-                    {/* <img src={Pen} alt="" /> */}
-                  </button>
+                  <div className="flex a-center">
+                    {editDesc ?
+                      <button className="edit" onClick={() => setEditDesc(!editDesc)}>
+                        <img src={Save} alt="" />
+                      </button> :
+                      <button className="edit" onClick={() => setEditDesc(!editDesc)}>
+                        <img src={Pen} alt="" />
+                      </button>
+                    }
+                    <button className="hideButton" onClick={() => setShowDesc(!showDesc)}>
+                      <img src={Angle} alt="" style={showDesc ? null : { transform: "rotate(180deg)" }} />
+                    </button>
+                  </div>
                 </div>
-                <div className="element_description a-start">
-                  <p>{data?.description}</p>
-                  <a href={data?.model_3d} style={{ marginTop: 16, display: "inline-block" }}>3D-модель квартиры</a>
-                </div>
+                {showDesc &&
+                  <div className="element_description a-start">
+                    <p contentEditable={editDesc} style={editDesc ? { background: "#F8F8F9", outline: "none" } : null}>{data?.description}</p>
+                    <a href={data?.model_3d} style={{ marginTop: 16, display: "inline-block" }}>3D-модель квартиры</a>
+                  </div>
+                }
               </div>
             </div>
             <div className="element-main_information">
               <div className="element-object_information">
                 <div className="element-title__action d-flex a-center j-between">
                   <h6>Цены</h6>
-                  <button className="copy">
-                    <img src={Copy} alt="" />
-                  </button>
+                  {editPrice ?
+                    <button className="edit" onClick={() => setEditPrice(!editPrice)}>
+                      <img src={Save} alt="" />
+                    </button> :
+                    <button className="edit" onClick={() => setEditPrice(!editPrice)}>
+                      <img src={Pen} alt="" />
+                    </button>
+                  }
                 </div>
                 <div className="a-start">
                   {data?.prices?.map((e) =>
                     <div className="" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", marginBottom: 16 }}>
                       <div className="element-object_detail d-flex a-center">
                         <p className="element-object_detail_title">Вид цены:</p>
-                        <h6 className="element-object_detail_info" id={e?.type_of_price}>{e?.type_of_price_name}</h6>
+                        <h6 style={editPrice ? { background: "#F8F8F9", outline: "none" } : null} className="element-object_detail_info" id={e?.type_of_price} contentEditable={editPrice}>{e?.type_of_price_name}</h6>
                       </div>
                       <div className="element-object_detail d-flex a-center">
                         <p className="element-object_detail_title">
                           Текущая цена, м2:
                         </p>
-                        <h6 className="element-object_detail_info">{e?.price}</h6>
+                        <h6 style={editPrice ? { background: "#F8F8F9", outline: "none" } : null} className="element-object_detail_info" contentEditable={editPrice}>{e?.price}</h6>
                       </div>
                       <div className="element-object_detail d-flex a-centerl">
                         <p className="element-object_detail_title">
                           Текущая стоимость:
                         </p>
-                        <h6 className="element-object_detail_info">{e?.cost}</h6>
+                        <h6 style={editPrice ? { background: "#F8F8F9", outline: "none" } : null} className="element-object_detail_info" contentEditable={editPrice}>{e?.cost}</h6>
                       </div>
                     </div>
                   )}
@@ -241,7 +267,19 @@ const BoardElement = (data) => {
                       <p className="element-object_detail_title">
                         Телефон:
                       </p>
-                      <h6 className="element-object_detail_info">{data?.phone}</h6>
+                      <div className="flex a-center">
+                        <h6 className="element-object_detail_info">{data?.phone}</h6>
+                        <div className="call_client">
+                          <button className="call" id={`client_call_${data?.phone}`} onClick={() => setOpenAts(!openAts)}><img src={Phone} alt="" /></button>
+                          {openAts &&
+                            <div className="all_ats">
+                              {atsNums?.map((ats) =>
+                                <div className="ats" id={`ATS_call_${ats}_${data?.number}`} onClick={() => setOpenAts(false)}>{ats}</div>
+                              )}
+                            </div>
+                          }
+                        </div>
+                      </div>
                     </div>
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">
@@ -283,7 +321,7 @@ const BoardElement = (data) => {
                     <div className="element-title__action d-flex a-center j-between">
                       <h6>{ad.label}</h6>
                       <button className="copy">
-                        <img src={Copy} alt="" />
+                        <img src={Pen} alt="" />
                       </button>
                     </div>
                     <div className="element-object_details a-start" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>

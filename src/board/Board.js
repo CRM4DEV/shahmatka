@@ -1,4 +1,4 @@
-import React, { useState, memo } from "react";
+import React, { useState, memo, useEffect } from "react";
 import Flat from "./Flat/Flat";
 import BoardElement from "./BoardElement";
 import axios from "axios";
@@ -19,43 +19,41 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
   };
 
   // POST requests
-  const handleAside = async () => {
-    // ASIDE POST REQUEST
-    await axios
-      .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/aside", asideBody, {
-        headers,
-      })
-      .then((response) => {
-        setAsideData(response.data);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // ASIDE POST REQUEST
+        const asideResponse = await axios.post(
+          "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside",
+          asideBody,
+          { headers }
+        );
+        setAsideData(asideResponse.data);
 
-    // ASIDE_OBJECT POST REQUEST
-    await axios
-      .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_object", asideBody, {
-        headers,
-      })
-      .then((response) => {
-        setAsideObject(response.data);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+        // ASIDE_OBJECT POST REQUEST
+        const asideObjectResponse = await axios.post(
+          "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_object",
+          asideBody,
+          { headers }
+        );
+        setAsideObject(asideObjectResponse.data);
 
-    // ASIDE_AD POST REQUEST
-    await axios
-      .post("https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_ad", asideBody, {
-        headers,
-      })
-      .then((response) => {
-        setAsideAd(response.data);
-      })
-      .catch((error) => {
+        // ASIDE_AD POST REQUEST
+        const asideAdResponse = await axios.post(
+          "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_ad",
+          asideBody,
+          { headers }
+        );
+        setAsideAd(asideAdResponse.data);
+      } catch (error) {
         console.log(error);
-      });
-  };
+      }
+    };
+
+    fetchData();
+  }, []);
+
+
 
   return (
     <div className="board">
@@ -99,7 +97,7 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
                         }
                       </div>
                       <div className="flat_column d-flex">
-                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} {...elem} onClick={() => { setShowDetails(true); handleAside() }} />)}
+                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} {...elem} onClick={() => { setShowDetails(true); }} />)}
                         <div className="total_elem d-flex column a-center j-center">
                           {totals.horizontal &&
                             totals.horizontal?.map((elem, index) => (
