@@ -17,4 +17,4 @@ const Table = ({ objects }) => {
     )
 }
 
-export default Table
+export default Table;
