@@ -51,7 +51,6 @@ function App() {
       });
   }, [postData]);
 
-  console.log(data)
 
   return (
     <div className="App">
