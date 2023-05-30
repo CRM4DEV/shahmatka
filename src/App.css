@@ -130,6 +130,14 @@ input {
   margin-bottom: 24px;
 }
 
+.others .selectAction{
+  margin-right: 24px;
+}
+
+.others .selectAction:nth-child(3) .selectAction-options{
+  width: 275px;
+}
+
 .filters .selectAction2 {
   margin-left: 24px;
 }
@@ -756,7 +764,7 @@ input {
 
 .table_name{
   padding: 8px 12.5px;
-  width: 140px;
+  width: 9vw;
   height: 60px;
   display: flex;
   align-items: center;

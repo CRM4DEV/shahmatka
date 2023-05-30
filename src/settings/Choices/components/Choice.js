@@ -5,11 +5,13 @@ import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Choice = (props) => {
+  console.log("props", props)
   const [select, setSelect] = useState(false);
   const [selectedId, setSelectedId] = useState();
   const [selectedValue, setSelectedValue] = useState();
 
   const handleClick = (e) => {
+    console.log(e)
     setSelectedValue(e.name);
     setSelectedId(e.id);
   };
@@ -69,7 +71,6 @@ const Choice = (props) => {
             key={option.id}
             className="selectAction-option"
             onClick={() => {
-              props.chooseData(option.id);
               handleClick(option);
             }}
             value={option.name}
