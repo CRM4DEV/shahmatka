@@ -12,7 +12,6 @@ const BoardElement = (data) => {
     title: "Статистика",
     id: 2
   }]
-  console.log(data)
   const [showDesc, setShowDesc] = useState(true)
   const [editDesc, setEditDesc] = useState(false)
   const [editPrice, setEditPrice] = useState(false)

@@ -2,8 +2,8 @@ import axios from "axios";
 import React, { useState, useEffect } from "react";
 import "./App.css";
 import Board from "./board/Board";
-import Settings from "./settings/Settings";
 import Table from "./table/Table";
+import Settings from "./settings/Settings";
 
 function App() {
   // 1.State that holds whole data that I get from post request.
@@ -26,6 +26,8 @@ function App() {
     only_primary_without_secondary: true,
   })
 
+  const [section, setSection] = useState()
+
   // 5.Variable that holds the header in POST request for getting the data
   const headers = {
     Authorization: `Bearer ${token}`,
@@ -35,6 +37,10 @@ function App() {
   // Function that changes the type of view in postData
   const handleType = (e) => {
     setPostData({ ...postData, type: e })
+  }
+
+  const handleobjectSection = (e) => {
+    setSection(e)
   }
 
   // POST request for getting the data from the /cards link.
@@ -51,12 +57,15 @@ function App() {
       });
   }, [postData]);
 
+  console.log(section)
 
   return (
     <div className="App">
-      <Settings postData={postData} selectedId={selectedId} setSelectedId={setSelectedId} handleType={handleType} />
-      {selectedId === "Шахматка" ? (
+      <Settings postData={postData} selectedId={selectedId} setSelectedId={setSelectedId} setSection={handleobjectSection} handleType={handleType} />
+      {selectedId === "Шахматка" || selectedId === "Плитка" || selectedId === "Плитка+" ? (
         <Board
+          section={section}
+          selectedId={selectedId}
           max_floor={data.max_floor}
           min_floor={data.min_floor}
           max_on_floor={data.max_on_floor}

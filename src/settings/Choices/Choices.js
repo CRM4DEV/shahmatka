@@ -15,6 +15,7 @@ const Choices = (props) => {
         open={props.open}
       />
       <Choice
+        setSection={props.setSection}
         title="Выбор подъезда"
         options={props?.sections}
         open={props.open}

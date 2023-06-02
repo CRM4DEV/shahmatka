@@ -3,7 +3,7 @@ import Flat from "./Flat/Flat";
 import BoardElement from "./BoardElement";
 import axios from "axios";
 
-const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coefficients, total_coefficient, total_base_cost, totals }) => {
+const Board = ({ section, selectedId, max_floor, min_floor, max_on_floor, cards, column_names, coefficients, total_coefficient, total_base_cost, totals }) => {
   const [asideData, setAsideData] = useState();
   const [asideObject, setAsideObject] = useState();
   const [asideAd, setAsideAd] = useState();
@@ -53,7 +53,7 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
     fetchData();
   }, []);
 
-
+  console.log("section", section)
 
   return (
     <div className="board">
@@ -65,67 +65,77 @@ const Board = ({ max_floor, min_floor, max_on_floor, cards, column_names, coeffi
             <div className="board-flats">
               {cards && cards?.map((flat, i) =>
                 <div className="flat_column d-flex">
-                  <div className="board-flats_num d-flex">
+                  <div className="board-flats_num d-flex" style={selectedId === "Плитка" || selectedId === "Плитка+" ? { gridTemplateColumns: "repeat(auto-fill, minmax(50px, 1fr))" } : {}}>
                     {cards &&
                       cards?.map((num, index) => (
                         index === i && index + 1 <= max_floor && cards.length >= min_floor &&
-                        <div key={index} id={index} className="d-flex column j-center">
+                        <div key={index} id={index} className="d-flex column j-center" style={selectedId === "Плитка" || selectedId === "Плитка+" ? { alignItems: "center" } : {}}>
                           <div className="flat-num d-flex j-center a-center">{index + 1}</div>
-                          {column_names?.map((name) => (<div className="w-full flat_label" key={name}>{name}</div>))}
+                          {selectedId === "Шахматка" ? column_names?.map((name, number) => (<div className="w-full flat_label" key={name + i}>{name}</div>)) : null}
                         </div>
                       ))}
                   </div>
                   <div className="d-flex column">
                     <div className="d-flex column">
-                      <div className="d-flex flat_column">
-                        {i === 0 &&
-                          <>
-                            {coefficients?.map((coefficient) =>
-                              <div className="d-flex">
+                      {
+                        selectedId === "Шахматка" ?
+                          <div className="d-flex flat_column">
+                            {i === 0 &&
+                              <>
+                                {coefficients?.map((coefficient) =>
+                                  <div className="d-flex">
+                                    <div className="coefficient d-flex column a-center j-center">
+                                      <div className="coef_value">{coefficient.value}</div>
+                                      <div className="coef_cost">{coefficient.base_cost}</div>
+                                    </div>
+                                  </div>
+                                )}
                                 <div className="coefficient d-flex column a-center j-center">
-                                  <div className="coef_value">{coefficient.value}</div>
-                                  <div className="coef_cost">{coefficient.base_cost}</div>
+                                  <div className="coef_label">Всего:</div>
+                                  <div className="coef_label">{total_coefficient}</div>
+                                  <div className="coef_label">{total_base_cost}</div>
                                 </div>
-                              </div>
-                            )}
-                            <div className="coefficient d-flex column a-center j-center">
-                              <div className="coef_label">Всего:</div>
-                              <div className="coef_label">{total_coefficient}</div>
-                              <div className="coef_label">{total_base_cost}</div>
-                            </div>
-                          </>
+                              </>
+                            }
+                          </div>
+                          : i === 0 ?
+                            <p style={{ paddingBottom: 20 }}>Секция {section}</p>
+                            : null
+                      }
+                      <div className="flat_column d-flex">
+                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} selectedId={selectedId} {...elem} onClick={() => { setShowDetails(true); }} />)}
+                        {selectedId !== "Плитка" || selectedId !== "Плитка+" &&
+                          <div className="total_elem d-flex column a-center j-center">
+                            {totals.horizontal &&
+                              totals.horizontal?.map((elem, index) => (
+                                index === i && index + 1 <= max_floor && cards.length >= min_floor &&
+                                elem?.map((e) =>
+                                  <div key={index} id={index} className="d-flex column j-center">
+                                    <div className="w-full flat_label" key={e}>{e}</div>
+                                  </div>
+                                )
+                              ))}
+                          </div>
                         }
                       </div>
-                      <div className="flat_column d-flex">
-                        {flat?.map((elem, i) => i + 1 <= max_on_floor && <Flat key={i} {...elem} onClick={() => { setShowDetails(true); }} />)}
-                        <div className="total_elem d-flex column a-center j-center">
-                          {totals.horizontal &&
-                            totals.horizontal?.map((elem, index) => (
-                              index === i && index + 1 <= max_floor && cards.length >= min_floor &&
-                              elem?.map((e) =>
-                                <div key={index} id={index} className="d-flex column j-center">
-                                  <div className="w-full flat_label" key={e}>{e}</div>
-                                </div>
-                              )
-                            ))}
-                        </div>
-                      </div>
                     </div>
-                    <div className="total_verticals d-flex">
-                      {i + 1 === max_floor &&
-                        totals?.vertical?.map((elem) =>
-                          <div className="vertical d-flex column a-center j-center">
-                            {elem.map((e) => <div>{e}</div>)}
-                          </div>
-                        )}
-                      {i + 1 === max_floor &&
-                        <div className="vertical d-flex column a-center j-center">
-                          {totals?.overall?.map((elem) =>
-                            <div>{elem}</div>
+                    {selectedId === "Плитка" || selectedId === "Плитка+" ? null :
+                      <div className="total_verticals d-flex">
+                        {i + 1 === max_floor &&
+                          totals?.vertical?.map((elem) =>
+                            <div className="vertical d-flex column a-center j-center">
+                              {elem.map((e) => <div>{e}</div>)}
+                            </div>
                           )}
-                        </div>
-                      }
-                    </div>
+                        {i + 1 === max_floor &&
+                          <div className="vertical d-flex column a-center j-center">
+                            {totals?.overall?.map((elem) =>
+                              <div>{elem}</div>
+                            )}
+                          </div>
+                        }
+                      </div>
+                    }
                   </div>
                 </div>)}
             </div>

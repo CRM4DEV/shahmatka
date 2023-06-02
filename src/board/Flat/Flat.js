@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 
 const Flat = (props) => {
   const [color, setColor] = useState(props.bar_color)
+  const [details, showDetails] = useState(false)
 
   useEffect(() => {
     const hexToRgba = (hex) => {
@@ -19,39 +20,84 @@ const Flat = (props) => {
     hexToRgba(color);
   }, [color]);
 
+  console.log(props?.values)
+
   return (
-    <div className="flat" id={props.id} style={{ background: `${color}` }} onClick={props.onClick}>
-      <div className="flat-top d-flex a-center j-center">
-        <div className="flat-sale flat-top_detail">
-          <p>{props.discount ? "+" : "-"}</p>
-        </div>
-        <div className="flat-elem flat-top_detail">
-          <p>{props.secondariness}</p>
-        </div>
-        <div className="flat-rooms flat-top_detail">
-          <p>{props.room_amount}</p>
-        </div>
-        <div className="flat-number flat-top_detail" style={{ backgroundColor: `${props.number_color}` }}>
-          <p className={`${props.number_bold ? "bold" : ""}`}>№ {props.number}</p>
-        </div>
-      </div>
-      <div className="flat-client d-flex j-center a-center">
-        <p className={`${props.client_bold ? "bold" : ""}`}>{props.client}</p>
-      </div>
-      <div className="flat-status" style={{ backgroundColor: `${props.bar_color}` }}></div>
-      <div className="flat-details">
-        {props?.values?.map((value) => (
-          <div className="flat-area flat-detail d-flex a-center">
-            <img src={value.image} alt="" />
-            <p>{value.label}</p>
-            <p>{value.value}</p>
-            <span>
-              {value.type}
-            </span>
+    props.selectedId === "Плитка+" ?
+      <div className="flat flex a-center j-center" id={props.id} style={props.selectedId === "Плитка" ? { background: `white` } : props.selectedId === "Плитка+" ? { background: `${color}`, minWidth: 60, height: 60, color: "#1B272F", fontWeight: 700, fontSize: 24, position: "relative" } : { background: `${color}` }} onClick={() => showDetails(!details)} >
+        <p>{props.room_amount}</p>
+        {details &&
+          <div className="flat" id={props.id} style={{ background: `white`, position: "absolute", top: "50%", left: "50%", zIndex: 2 }} onClick={props.onClick} >
+            <div className="flat-top d-flex a-center j-center">
+              <div className="flat-sale flat-top_detail">
+                <p>{props.discount ? "+" : "-"}</p>
+              </div>
+              <div className="flat-elem flat-top_detail">
+                <p>{props.secondariness}</p>
+              </div>
+              <div className="flat-rooms flat-top_detail">
+                <p>{props.room_amount}</p>
+              </div>
+              <div className="flat-number flat-top_detail" style={props.selectedId === "Плитка" ? { backgroundColor: `#1C61EA` } : { backgroundColor: `${props.number_color}` }}>
+                <p className={`${props.number_bold ? "bold" : ""}`}>№ {props.number}</p>
+              </div>
+            </div>
+            <div className="flat-client d-flex j-center a-center">
+              <p className={`${props.client_bold ? "bold" : ""}`}>{props.client}</p>
+            </div>
+            <div className="flat-status" style={{ backgroundColor: `${props.bar_color}` }}></div>
+            <div className={props.selectedId === "Плитка" || props.selectedId === "Плитка+" ? "flat-details reverse" : "flat-details"}>
+              {props?.values?.map((value) => (
+                <div className="flat-area flat-detail d-flex a-center">
+                  <img src={value.image} alt="" />
+                  {props.selectedId === "Плитка" || props.selectedId === "Плитка+" ? null : <p>{value.label}</p>}
+                  <p>{value.value}</p>
+                  <span>
+                    {value.type}
+                  </span>
+                  {value.label == "Общая площадь" && (props.selectedId === "Плитка" || props.selectedId === "Плитка+") && <div style={{ paddingLeft: "8px" }}></div>}
+                </div>
+              ))}
+            </div>
+          </div >
+        }
+      </div >
+      :
+      <div className="flat" id={props.id} style={props.selectedId === "Плитка" ? { background: `white` } : {
+        background: `${color}`
+      }} onClick={props.onClick} >
+        <div className="flat-top d-flex a-center j-center">
+          <div className="flat-sale flat-top_detail">
+            <p>{props.discount ? "+" : "-"}</p>
           </div>
-        ))}
-      </div>
-    </div>
+          <div className="flat-elem flat-top_detail">
+            <p>{props.secondariness}</p>
+          </div>
+          <div className="flat-rooms flat-top_detail">
+            <p>{props.room_amount}</p>
+          </div>
+          <div className="flat-number flat-top_detail" style={props.selectedId === "Плитка" ? { backgroundColor: `#1C61EA` } : { backgroundColor: `${props.number_color}` }}>
+            <p className={`${props.number_bold ? "bold" : ""}`}>№ {props.number}</p>
+          </div>
+        </div>
+        <div className="flat-client d-flex j-center a-center">
+          <p className={`${props.client_bold ? "bold" : ""}`}>{props.client}</p>
+        </div>
+        <div className="flat-status" style={{ backgroundColor: `${props.bar_color}` }}></div>
+        <div className={props.selectedId === "Плитка" ? "flat-details reverse" : "flat-details"}>
+          {props?.values?.map((value) => (
+            <div className="flat-area flat-detail d-flex a-center">
+              <img src={value.image} alt="" />
+              {props.selectedId === "Плитка" ? null : <p>{value.label}</p>}
+              <p>{value.value}</p>
+              <span>
+                {value.type}
+              </span>
+              {value.label == "Общая площадь" && props.selectedId === "Плитка" && <div style={{ paddingLeft: "8px" }}>| {parseInt(parseFloat(value?.label == "Стоимость")?.value?.replace(/\s+/g, "").replace(",", "")) / parseInt(parseFloat(value?.label == "Общая площадь").value?.replace(/\s+/g, "").replace(",", ""))} Р</div>}
+            </div>
+          ))}
+        </div>
+      </div >
   );
 };
 

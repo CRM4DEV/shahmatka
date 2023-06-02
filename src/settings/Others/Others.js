@@ -3,7 +3,6 @@ import SelectOther from "../Filters/components/SelectOther";
 import Range from "../Choices/components/Range";
 
 const Others = (props) => {
-  console.log(props)
   return (
     <div className="others">
       <SelectOther selected="Статус" types={props.filtersData.statuses} type={props.status} />

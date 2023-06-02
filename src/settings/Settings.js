@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useState, useEffect, memo } from "react";
+import React, { useState, useEffect } from "react";
 import Choices from "./Choices/Choices";
 import Filters from "./Filters/Filters";
 import Legend from "./Legend/Legend";
@@ -131,7 +131,7 @@ const Settings = (props) => {
         actions={actionsData}
       />
       <div className={openChoice ? "" : "d-none"}>
-        <Choices open={openChoice} {...objectsData} />
+        <Choices open={openChoice} {...objectsData} setSection={props.setSection} />
         <Others filtersData={filtersData} />
       </div>
       {legend ? <Legend legendData={legendData} /> : null}
@@ -139,4 +139,4 @@ const Settings = (props) => {
   );
 };
 
-export default memo(Settings);
+export default Settings;

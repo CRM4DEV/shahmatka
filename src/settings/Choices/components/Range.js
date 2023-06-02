@@ -5,8 +5,6 @@ import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Select = (props) => {
-    console.log("min", props.min)
-    console.log("max", props.max)
     const [select, setSelect] = useState(false);
     const [selectedId, setSelectedId] = useState("");
     const [selectedValue, setSelectedValue] = useState("");
