@@ -20,8 +20,6 @@ const Flat = (props) => {
     hexToRgba(color);
   }, [color]);
 
-  console.log(props?.values)
-
   return (
     props.selectedId === "Плитка+" ?
       <div className="flat flex a-center j-center" id={props.id} style={props.selectedId === "Плитка" ? { background: `white` } : props.selectedId === "Плитка+" ? { background: `${color}`, minWidth: 60, height: 60, color: "#1B272F", fontWeight: 700, fontSize: 24, position: "relative" } : { background: `${color}` }} onClick={() => showDetails(!details)} >

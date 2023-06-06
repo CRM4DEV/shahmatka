@@ -30,9 +30,6 @@ const Choice = (props) => {
 
   }, [props]);
 
-
-  console.log(props)
-
   return (
     <div className="selectAction selectAction2">
       <div

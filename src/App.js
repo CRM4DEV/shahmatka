@@ -57,8 +57,6 @@ function App() {
       });
   }, [postData]);
 
-  console.log(section)
-
   return (
     <div className="App">
       <Settings postData={postData} selectedId={selectedId} setSelectedId={setSelectedId} setSection={handleobjectSection} handleType={handleType} />

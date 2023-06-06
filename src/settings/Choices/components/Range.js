@@ -4,7 +4,8 @@ import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
-const Select = (props) => {
+const Range = (props) => {
+    console.log(props)
     const [select, setSelect] = useState(false);
     const [selectedId, setSelectedId] = useState("");
     const [selectedValue, setSelectedValue] = useState("");
@@ -63,12 +64,21 @@ const Select = (props) => {
                         ? "selectAction-options"
                         : "selectAction-options d-none"
                 }
-                style={{ padding: "20px 0 10px" }}
+                style={{ padding: "20px 16px 10px", width: 332 }}
             >
-                <input type="range" min={props.min} max={props.max} />
+                <input type="range" style={{ width: "100%" }} min={props.min} max={props.max} />
+                <div className="d-flex" style={{ gridGap: "8px" }}>
+                    <div className="range_num range_min">
+                        от {props.min}
+                    </div>
+                    <div className="range_num range_max">
+                        до {props.max}
+                    </div>
+                </div>
+                <button className="applyRange">Применить</button>
             </form >
         </div >
     );
 };
 
-export default Select;
+export default Range;

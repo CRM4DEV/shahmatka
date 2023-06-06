@@ -9,6 +9,7 @@ const Board = ({ section, selectedId, max_floor, min_floor, max_on_floor, cards,
   const [asideAd, setAsideAd] = useState();
   const [showDetails, setShowDetails] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
+  const [panel, hidePanel] = useState(false)
 
   // Static data
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
@@ -53,8 +54,7 @@ const Board = ({ section, selectedId, max_floor, min_floor, max_on_floor, cards,
     fetchData();
   }, []);
 
-  console.log("section", section)
-
+  console.log(numbers)
   return (
     <div className="board">
       <div className="full-board d-flex">
@@ -63,18 +63,19 @@ const Board = ({ section, selectedId, max_floor, min_floor, max_on_floor, cards,
             <div className="board-coefficients d-flex">
             </div>
             <div className="board-flats">
-              {cards && cards?.map((flat, i) =>
+              {cards?.map((flat, i) =>
                 <div className="flat_column d-flex">
-                  <div className="board-flats_num d-flex" style={selectedId === "Плитка" || selectedId === "Плитка+" ? { gridTemplateColumns: "repeat(auto-fill, minmax(50px, 1fr))" } : {}}>
-                    {cards &&
-                      cards?.map((num, index) => (
+                  {!panel &&
+                    <div className="board-flats_num d-flex" style={selectedId === "Плитка" || selectedId === "Плитка+" ? { gridTemplateColumns: "repeat(auto-fill, minmax(50px, 1fr))" } : {}}>
+                      {cards?.map((num, index) => (
                         index === i && index + 1 <= max_floor && cards.length >= min_floor &&
                         <div key={index} id={index} className="d-flex column j-center" style={selectedId === "Плитка" || selectedId === "Плитка+" ? { alignItems: "center" } : {}}>
-                          <div className="flat-num d-flex j-center a-center">{index + 1}</div>
+                          <div className="flat-num d-flex j-center a-center">{max_floor - index}</div>
                           {selectedId === "Шахматка" ? column_names?.map((name, number) => (<div className="w-full flat_label" key={name + i}>{name}</div>)) : null}
                         </div>
                       ))}
-                  </div>
+                    </div>
+                  }
                   <div className="d-flex column">
                     <div className="d-flex column">
                       {
@@ -143,6 +144,12 @@ const Board = ({ section, selectedId, max_floor, min_floor, max_on_floor, cards,
         </div>
       </div>
       {showDetails && <BoardElement setShowDetails={setShowDetails} isActive={activeTab} onClick={setActiveTab} {...asideData} {...asideObject} {...asideAd} />}
+      <button className="hide_sidePanel" onClick={() => hidePanel(!panel)}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <rect x="5.91423" y="5.91423" width="32.1714" height="32.1714" rx="16.0857" fill="#F8F8F9" stroke="#41A5EE" stroke-width="2.4" />
+          <path d="M17.2404 22L26.3553 13.0614C26.8754 12.5512 26.8243 11.7689 26.241 11.314C25.6577 10.859 24.7631 10.9038 24.2429 11.4139L14.6614 20.8102C13.97 21.4882 13.97 22.5118 14.6614 23.1898L24.2429 32.5861C24.7631 33.0962 25.6577 33.141 26.241 32.686C26.8243 32.2311 26.8754 31.4488 26.3553 30.9386L17.2404 22Z" fill="#41A5EE" />
+        </svg>
+      </button>
     </div >
   );
 };
