@@ -2,54 +2,72 @@ import React, { useState } from "react";
 import { KpIcon, Menu, Copy, Pen, Angle, Save, Phone } from "../icons";
 
 const BoardElement = (data) => {
-  const tabs = [{
-    title: "Объект",
-    id: 0
-  }, {
-    title: "Реклама",
-    id: 1
-  }, {
-    title: "Статистика",
-    id: 2
-  }]
-  const [showDesc, setShowDesc] = useState(true)
-  const [editDesc, setEditDesc] = useState(false)
-  const [editPrice, setEditPrice] = useState(false)
-  const [openAts, setOpenAts] = useState(false)
-  const [atsNums, setAtsNums] = useState(["ats1", "ats2", "ats3"])
+  const tabs = [
+    {
+      title: "Объект",
+      id: 0,
+    },
+    {
+      title: "Реклама",
+      id: 1,
+    },
+    {
+      title: "Статистика",
+      id: 2,
+    },
+  ];
+  const [showDesc, setShowDesc] = useState(true);
+  const [editDesc, setEditDesc] = useState(false);
+  const [editPrice, setEditPrice] = useState(false);
+  const [openAts, setOpenAts] = useState(false);
+  const [atsNums, setAtsNums] = useState(["ats1", "ats2", "ats3"]);
 
   document.setATSFromJSON = (e) => {
-    setAtsNums(JSON.parse(e))
-  }
-  return (
+    setAtsNums(JSON.parse(e));
+  };
+  const DataInitialized = !(Object.keys(data)?.length === 8);
+
+  return DataInitialized ? (
     <div className="element">
       <div className="element-overview_info d-flex">
         <div className="element-images">
-          {data?.images?.map((img) =>
+          {data?.images?.map((img) => (
             <div className="element-img" key={img}>
-              <img
-                src={img}
-                alt=""
-              />
+              <img src={img} alt="" />
             </div>
-          )}
+          ))}
         </div>
         <div className="element-details">
           <div>
             <h6 className="element-name flex j-between">
               {data?.name}
-              <button style={{ background: "transparent", border: "none" }} onClick={() => data.setShowDetails(false)}>X</button>
+              <button
+                style={{ background: "transparent", border: "none" }}
+                onClick={() => {
+                  data.setShowDetails(false);
+                  data.setAsideBody({ id: "" });
+                  data.setAsideData();
+                  data.setAsideObject();
+                  data.setAsideAd();
+                }}
+              >
+                X
+              </button>
             </h6>
             <div className="element-status d-flex a-center">
               <h6>Статус:</h6>
               <p>{data?.status}</p>
             </div>
             <div className="element-actions d-flex a-center">
-              {data?.buttons?.map((btn) =>
-                <button className="element-action" id={btn?.value} key={btn?.value}>
+              {data?.buttons?.map((btn) => (
+                <button
+                  className="element-action"
+                  id={btn?.value}
+                  key={btn?.value}
+                >
                   {btn?.label}
                 </button>
-              )}
+              ))}
               <div className="kp-buttons d-flex a-center">
                 <button className="kb_button d-flex a-center" id="form_kp">
                   <img src={KpIcon} alt="" /> <p></p>
@@ -63,18 +81,31 @@ const BoardElement = (data) => {
         </div>
       </div>
       <div className="element-body">
-        <div className="element-status_line" style={{ background: `${data?.bar_color}` }}></div>
+        <div
+          className="element-status_line"
+          style={{ background: `${data?.bar_color}` }}
+        ></div>
         <div className="element-tabs_settings d-flex a-center j-between">
           <div className="element-tabs d-flex a-center">
-            {tabs?.map((tab) =>
-              <button className={`${data.isActive === tab.id ? 'element-tab active-tab' : 'element-tab'}`} id={tab.id} onClick={() => data.onClick(tab.id)}>{tab.title}</button>
-            )}
+            {tabs?.map((tab) => (
+              <button
+                className={`${
+                  data.isActive === tab.id
+                    ? "element-tab active-tab"
+                    : "element-tab"
+                }`}
+                id={tab.id}
+                onClick={() => data.onClick(tab.id)}
+              >
+                {tab.title}
+              </button>
+            ))}
           </div>
           <button id="menu_icon" className="menu_icon">
             <img src={Menu} alt="" />
           </button>
         </div>
-        {data.isActive === 0 ?
+        {data.isActive === 0 ? (
           <div className="object_section">
             <div className="element-main_information">
               <div className="element-object_information">
@@ -87,55 +118,80 @@ const BoardElement = (data) => {
                 <div className="element-object_details a-start">
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Этаж:</p>
-                    <h6 className="element-object_detail_info">{data?.floor}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.floor}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">
                       Количество уровней:
                     </p>
-                    <h6 className="element-object_detail_info">{data?.level}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.level}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-centerl">
                     <p className="element-object_detail_title">
                       Количество комнат:
                     </p>
-                    <h6 className="element-object_detail_info">{data?.room_amount}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.room_amount}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex column">
                     <p className="element-object_detail_title">Планировка:</p>
-                    <h6 className="element-object_detail_info" style={{ padding: 0, wordBreak: "break-all" }}>{data?.layout}</h6>
+                    <h6
+                      className="element-object_detail_info"
+                      style={{ padding: 0, wordBreak: "break-all" }}
+                    >
+                      {data?.layout}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">
                       Жилая площадь, м2:
                     </p>
-                    <h6 className="element-object_detail_info">{data?.living_area}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.living_area}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">
                       Общая площадь, м2:
                     </p>
-                    <h6 className="element-object_detail_info">{data?.total_area}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.total_area}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Отделка:</p>
-                    <h6 className="element-object_detail_info">{data?.finishing}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.finishing}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Санузел:</p>
-                    <h6 className="element-object_detail_info">{data?.bathroom}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.bathroom}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Балконы, м2:</p>
-                    <h6 className="element-object_detail_info">{data?.balcony}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.balcony}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Лоджии, м2:</p>
-                    <h6 className="element-object_detail_info">{data?.loggia}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.loggia}
+                    </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Террасы, м2:</p>
-                    <h6 className="element-object_detail_info">{data?.terrace}</h6>
+                    <h6 className="element-object_detail_info">
+                      {data?.terrace}
+                    </h6>
                   </div>
                 </div>
               </div>
@@ -143,79 +199,173 @@ const BoardElement = (data) => {
             <div className="element-main_information">
               <div className="element-object_information">
                 <div className="element-title__action d-flex a-center j-between">
-                  <h6>Описание</h6>
                   <div className="flex a-center">
-                    {editDesc ?
-                      <button className="edit" onClick={() => setEditDesc(!editDesc)}>
+                    <h6>Описание</h6>
+                    {editDesc && (
+                      <button className="template" onClick={data?.postTemplate}>
+                        Заполнить по шаблону
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex a-center">
+                    {editDesc ? (
+                      <button
+                        className="edit"
+                        onClick={() => setEditDesc(!editDesc)}
+                      >
                         <img src={Save} alt="" />
-                      </button> :
-                      <button className="edit" onClick={() => setEditDesc(!editDesc)}>
+                      </button>
+                    ) : (
+                      <button
+                        className="edit"
+                        onClick={() => setEditDesc(!editDesc)}
+                      >
                         <img src={Pen} alt="" />
                       </button>
-                    }
-                    <button className="hideButton" onClick={() => setShowDesc(!showDesc)}>
-                      <img src={Angle} alt="" style={showDesc ? null : { transform: "rotate(180deg)" }} />
+                    )}
+                    <button
+                      className="hideButton"
+                      onClick={() => setShowDesc(!showDesc)}
+                    >
+                      <img
+                        src={Angle}
+                        alt=""
+                        style={
+                          showDesc ? null : { transform: "rotate(180deg)" }
+                        }
+                      />
                     </button>
                   </div>
                 </div>
-                {showDesc &&
+                {showDesc && (
                   <div className="element_description a-start">
-                    <p contentEditable={editDesc} style={editDesc ? { background: "#F8F8F9", outline: "none" } : null}>{data?.description}</p>
-                    <a href={data?.model_3d} style={{ marginTop: 16, display: "inline-block" }}>3D-модель квартиры</a>
+                    <p
+                      contentEditable={editDesc}
+                      style={
+                        editDesc
+                          ? { background: "#F8F8F9", outline: "none" }
+                          : null
+                      }
+                    >
+                      {data?.description}
+                    </p>
+                    <a
+                      href={data?.model_3d}
+                      style={{ marginTop: 16, display: "inline-block" }}
+                    >
+                      3D-модель квартиры
+                    </a>
                   </div>
-                }
+                )}
               </div>
             </div>
             <div className="element-main_information">
               <div className="element-object_information">
                 <div className="element-title__action d-flex a-center j-between">
                   <h6>Цены</h6>
-                  {editPrice ?
-                    <button className="edit" onClick={() => setEditPrice(!editPrice)}>
+                  {editPrice ? (
+                    <button
+                      className="edit"
+                      onClick={() => setEditPrice(!editPrice)}
+                    >
                       <img src={Save} alt="" />
-                    </button> :
-                    <button className="edit" onClick={() => setEditPrice(!editPrice)}>
+                    </button>
+                  ) : (
+                    <button
+                      className="edit"
+                      onClick={() => setEditPrice(!editPrice)}
+                    >
                       <img src={Pen} alt="" />
                     </button>
-                  }
+                  )}
                 </div>
                 <div className="a-start">
-                  {data?.prices?.map((e) =>
-                    <div className="" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", marginBottom: 16 }}>
+                  {data?.prices?.map((e) => (
+                    <div
+                      className=""
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns:
+                          "repeat(auto-fill, minmax(200px, 1fr))",
+                        marginBottom: 16,
+                      }}
+                    >
                       <div className="element-object_detail d-flex a-center">
                         <p className="element-object_detail_title">Вид цены:</p>
-                        <h6 style={editPrice ? { background: "#F8F8F9", outline: "none" } : null} className="element-object_detail_info" id={e?.type_of_price} contentEditable={editPrice}>{e?.type_of_price_name}</h6>
+                        <h6
+                          style={
+                            editPrice
+                              ? { background: "#F8F8F9", outline: "none" }
+                              : null
+                          }
+                          className="element-object_detail_info"
+                          id={e?.type_of_price}
+                          contentEditable={editPrice}
+                        >
+                          {e?.type_of_price_name}
+                        </h6>
                       </div>
                       <div className="element-object_detail d-flex a-center">
                         <p className="element-object_detail_title">
                           Текущая цена, м2:
                         </p>
-                        <h6 style={editPrice ? { background: "#F8F8F9", outline: "none" } : null} className="element-object_detail_info" contentEditable={editPrice}>{e?.price}</h6>
+                        <h6
+                          style={
+                            editPrice
+                              ? { background: "#F8F8F9", outline: "none" }
+                              : null
+                          }
+                          className="element-object_detail_info"
+                          contentEditable={editPrice}
+                        >
+                          {e?.price}
+                        </h6>
                       </div>
                       <div className="element-object_detail d-flex a-centerl">
                         <p className="element-object_detail_title">
                           Текущая стоимость:
                         </p>
-                        <h6 style={editPrice ? { background: "#F8F8F9", outline: "none" } : null} className="element-object_detail_info" contentEditable={editPrice}>{e?.cost}</h6>
+                        <h6
+                          style={
+                            editPrice
+                              ? { background: "#F8F8F9", outline: "none" }
+                              : null
+                          }
+                          className="element-object_detail_info"
+                          contentEditable={editPrice}
+                        >
+                          {e?.cost}
+                        </h6>
                       </div>
                     </div>
-                  )}
-                  <div className="elememt-prices_sum" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
-                    <div className="element-object_detail d-flex a-center">
-                      <p className="element-object_detail_title">Сумма продажи:</p>
-                      <h6 className="element-object_detail_info">{data?.sale_amount}</h6>
-                    </div>
-                    <div className="element-object_detail d-flex a-center">
-                      <p className="element-object_detail_title">
-                        Оплачено:
-                      </p>
-                      <h6 className="element-object_detail_info">{data?.paid}</h6>
-                    </div>
+                  ))}
+                  <div
+                    className="elememt-prices_sum"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns:
+                        "repeat(auto-fill, minmax(200px, 1fr))",
+                    }}
+                  >
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">
-                        Долг:
+                        Сумма продажи:
                       </p>
-                      <h6 className="element-object_detail_info">{data?.debt}</h6>
+                      <h6 className="element-object_detail_info">
+                        {data?.sale_amount}
+                      </h6>
+                    </div>
+                    <div className="element-object_detail d-flex a-center">
+                      <p className="element-object_detail_title">Оплачено:</p>
+                      <h6 className="element-object_detail_info">
+                        {data?.paid}
+                      </h6>
+                    </div>
+                    <div className="element-object_detail d-flex a-center">
+                      <p className="element-object_detail_title">Долг:</p>
+                      <h6 className="element-object_detail_info">
+                        {data?.debt}
+                      </h6>
                     </div>
                   </div>
                 </div>
@@ -231,20 +381,18 @@ const BoardElement = (data) => {
                     <div className="discount discount_name">
                       Название скидки
                     </div>
-                    <div className="discount discount_size">
-                      Размер скидки
-                    </div>
+                    <div className="discount discount_size">Размер скидки</div>
                   </div>
-                  {data?.discounts?.map((discount) =>
+                  {data?.discounts?.map((discount) => (
                     <div className="flex a-start">
                       <div className="discount discount_name">
                         {discount.name}
                       </div>
                       <div className="discount discount_size">
-                        {discount.percent}%{" "}({discount.amount})
+                        {discount.percent}% ({discount.amount})
                       </div>
                     </div>
-                  )}
+                  ))}
                 </div>
               </div>
             </div>
@@ -257,26 +405,48 @@ const BoardElement = (data) => {
                   </button>
                 </div>
                 <div className="a-start">
-                  <div className="element_deal-info" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", marginBottom: 16 }}>
+                  <div
+                    className="element_deal-info"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns:
+                        "repeat(auto-fill, minmax(300px, 1fr))",
+                      marginBottom: 16,
+                    }}
+                  >
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">Клиент:</p>
-                      <h6 className="element-object_detail_info">{data?.client}</h6>
+                      <h6 className="element-object_detail_info">
+                        {data?.client}
+                      </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
-                      <p className="element-object_detail_title">
-                        Телефон:
-                      </p>
+                      <p className="element-object_detail_title">Телефон:</p>
                       <div className="flex a-center">
-                        <h6 className="element-object_detail_info">{data?.phone}</h6>
+                        <h6 className="element-object_detail_info">
+                          {data?.phone}
+                        </h6>
                         <div className="call_client">
-                          <button className="call" id={`client_call_${data?.phone}`} onClick={() => setOpenAts(!openAts)}><img src={Phone} alt="" /></button>
-                          {openAts &&
+                          <button
+                            className="call"
+                            id={`client_call_${data?.phone}`}
+                            onClick={() => setOpenAts(!openAts)}
+                          >
+                            <img src={Phone} alt="" />
+                          </button>
+                          {openAts && (
                             <div className="all_ats">
-                              {atsNums?.map((ats) =>
-                                <div className="ats" id={`ATS_call_${ats}_${data?.number}`} onClick={() => setOpenAts(false)}>{ats}</div>
-                              )}
+                              {atsNums?.map((ats) => (
+                                <div
+                                  className="ats"
+                                  id={`ATS_call_${ats}_${data?.number}`}
+                                  onClick={() => setOpenAts(false)}
+                                >
+                                  {ats}
+                                </div>
+                              ))}
                             </div>
-                          }
+                          )}
                         </div>
                       </div>
                     </div>
@@ -284,8 +454,18 @@ const BoardElement = (data) => {
                       <p className="element-object_detail_title">
                         Бронирование:
                       </p>
-                      {data?.reservation?.label.trim() === "" ? null : <h6 className="element-object_detail_info" id={data?.reservation?.value}>{data?.reservation?.label}</h6>}
-                      <button className="copy" style={{ background: "transparent", border: "none" }}>
+                      {data?.reservation?.label.trim() === "" ? null : (
+                        <h6
+                          className="element-object_detail_info"
+                          id={data?.reservation?.value}
+                        >
+                          {data?.reservation?.label}
+                        </h6>
+                      )}
+                      <button
+                        className="copy"
+                        style={{ background: "transparent", border: "none" }}
+                      >
                         <img src={Copy} alt="" />
                       </button>
                     </div>
@@ -293,53 +473,75 @@ const BoardElement = (data) => {
                       <p className="element-object_detail_title">
                         Дата оформления сделки:
                       </p>
-                      <h6 className="element-object_detail_info">{data?.deal_date}</h6>
+                      <h6 className="element-object_detail_info">
+                        {data?.deal_date}
+                      </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">
                         Автор сделки:
                       </p>
-                      <h6 className="element-object_detail_info">{data?.autor}</h6>
+                      <h6 className="element-object_detail_info">
+                        {data?.autor}
+                      </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">
                         Ответственный:
                       </p>
-                      <h6 className="element-object_detail_info">{data?.responsible}</h6>
+                      <h6 className="element-object_detail_info">
+                        {data?.responsible}
+                      </h6>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          : data.isActive === 1 ?
-            <div className="ad_section">
-              <div className="element-main_information">
-                {data?.ads?.map((ad) =>
-                  <div className="element-object_information">
-                    <div className="element-title__action d-flex a-center j-between">
-                      <h6>{ad.label}</h6>
-                      <button className="copy">
-                        <img src={Pen} alt="" />
-                      </button>
-                    </div>
-                    <div className="element-object_details a-start" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
-                      {ad?.fields?.map((field) =>
-                        <div className="element-object_detail d-flex a-center">
-                          <p className="element-object_detail_title" id={field?.id}>{field?.label}</p>
-                          <h6 className="element-object_detail_info" id={field?.value_name}>{field?.value}</h6>
-                        </div>
-                      )}
-                    </div>
+        ) : data.isActive === 1 ? (
+          <div className="ad_section">
+            <div className="element-main_information">
+              {data?.ads?.map((ad) => (
+                <div className="element-object_information">
+                  <div className="element-title__action d-flex a-center j-between">
+                    <h6>{ad.label}</h6>
+                    <button className="copy">
+                      <img src={Pen} alt="" />
+                    </button>
                   </div>
-                )}
-              </div>
+                  <div
+                    className="element-object_details a-start"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns:
+                        "repeat(auto-fill, minmax(200px, 1fr))",
+                    }}
+                  >
+                    {ad?.fields?.map((field) => (
+                      <div className="element-object_detail d-flex a-center">
+                        <p
+                          className="element-object_detail_title"
+                          id={field?.id}
+                        >
+                          {field?.label}
+                        </p>
+                        <h6
+                          className="element-object_detail_info"
+                          id={field?.value_name}
+                        >
+                          {field?.value}
+                        </h6>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-            : null
-        }
+          </div>
+        ) : null}
       </div>
-    </div >
-  );
+    </div>
+  ) : null;
 };
 
 export default BoardElement;

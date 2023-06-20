@@ -16,18 +16,17 @@ const Choice = (props) => {
 
   useEffect(() => {
     props.options?.map((option) =>
-      option.selected == true ? setSelectedId(option.id) : null
+      option.selected == true ? setSelectedId(option.id) : null,
     );
 
     props.options?.map((option) =>
-      option.selected == true ? setSelectedValue(option.name) : null
+      option.selected == true ? setSelectedValue(option.name) : null,
     );
 
     props.title === "Выбор подъезда" &&
       props.options?.map((option) =>
-        option.selected === true ? props.setSection(option.name) : null
-      )
-
+        option.selected === true ? props.setSection(option.name) : null,
+      );
   }, [props]);
 
   return (

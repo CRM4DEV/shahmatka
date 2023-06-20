@@ -24,9 +24,9 @@ function App() {
     price_type: "3a526162-6b1d-11e8-836c-1cb72cafa0f8",
     without_secondary: true,
     only_primary_without_secondary: true,
-  })
+  });
 
-  const [section, setSection] = useState()
+  const [section, setSection] = useState();
 
   // 5.Variable that holds the header in POST request for getting the data
   const headers = {
@@ -36,12 +36,12 @@ function App() {
 
   // Function that changes the type of view in postData
   const handleType = (e) => {
-    setPostData({ ...postData, type: e })
-  }
+    setPostData({ ...postData, type: e });
+  };
 
   const handleobjectSection = (e) => {
-    setSection(e)
-  }
+    setSection(e);
+  };
 
   // POST request for getting the data from the /cards link.
   useEffect(() => {
@@ -59,26 +59,18 @@ function App() {
 
   return (
     <div className="App">
-      <Settings postData={postData} selectedId={selectedId} setSelectedId={setSelectedId} setSection={handleobjectSection} handleType={handleType} />
-      {selectedId === "Шахматка" || selectedId === "Плитка" || selectedId === "Плитка+" ? (
-        <Board
-          section={section}
-          selectedId={selectedId}
-          max_floor={data.max_floor}
-          min_floor={data.min_floor}
-          max_on_floor={data.max_on_floor}
-          cards={data.cards}
-          column_names={data.column_names}
-          coefficients={data.coefficients}
-          total_coefficient={data.total_coefficient}
-          total_base_cost={data.total_base_cost}
-          totals={data.totals}
-        />
-      ) : selectedId === "Список" ? (
-        <Table
-          objects={data.objects}
-        />
-      ) : null}
+      <Settings
+        postData={postData}
+        selectedId={selectedId}
+        setSelectedId={setSelectedId}
+        setSection={handleobjectSection}
+        handleType={handleType}
+      />
+      {selectedId === "" ? null : selectedId === "Список" ? (
+        <Table objects={data.objects} />
+      ) : (
+        <Board section={section} selectedId={selectedId} {...data} />
+      )}
     </div>
   );
 }

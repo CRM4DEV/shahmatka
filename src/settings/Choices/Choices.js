@@ -4,16 +4,8 @@ import Choice from "./components/Choice";
 const Choices = (props) => {
   return (
     <div className="choices">
-      <Choice
-        title="Выбор ЖК"
-        options={props?.districts}
-        open={props.open}
-      />
-      <Choice
-        title="Выбор ГП"
-        options={props?.objects}
-        open={props.open}
-      />
+      <Choice title="Выбор ЖК" options={props?.districts} open={props.open} />
+      <Choice title="Выбор ГП" options={props?.objects} open={props.open} />
       <Choice
         setSection={props.setSection}
         title="Выбор подъезда"
