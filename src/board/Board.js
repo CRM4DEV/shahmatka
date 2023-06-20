@@ -14,26 +14,79 @@ const Board = (data) => {
 
   // Static data
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
-  const [asideBody, setAsideBody] = useState({
-    id: "",
-  });
   const headers = {
     Authorization: `Bearer ${token}`,
     "Content-Type": "application/json",
   };
 
-  console.log(template);
+  const [asideBody, setAsideBody] = useState({
+    id: "",
+  });
 
+  const handleTemplate = (e) => {
+    setAsideObject({ ...asideObject, description: template });
+  };
+
+  const handleDescription = (e) => {
+    setAsideObject({ ...asideObject, description: e });
+  };
+
+  const handleCost = (e) => {
+    setAsideObject({
+      ...asideObject,
+      prices: asideObject?.prices?.map((elem) => ({ ...elem, cost: e })),
+    });
+  };
+
+  const handlePrice = (e) => {
+    setAsideObject({
+      ...asideObject,
+      prices: asideObject?.prices?.map((elem) => ({ ...elem, price: e })),
+    });
+  };
+
+  console.log(asideObject?.prices);
+
+  // Post template with aside_save
   const postTemplate = async () => {
     try {
+      // Await var idi
       axios.post(
-        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_object",
-        asideBody,
+        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
+        {
+          id: asideBody.id,
+          data: [
+            {
+              field: "description",
+              value: asideObject.description,
+            },
+          ],
+        },
         { headers },
       );
-      setAsideObject({ ...asideObject, description: template });
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  // Post prices with aside_save
+  const postPrices = async () => {
+    try {
+      axios.post(
+        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
+        {
+          id: asideBody.id,
+          data: [
+            {
+              field: "prices",
+              value: [asideObject.prices],
+            },
+          ],
+        },
+        { headers },
+      );
+    } catch (error) {
+      alert(error);
     }
   };
 
@@ -233,7 +286,12 @@ const Board = (data) => {
       </div>
       {showDetails && (
         <BoardElement
+          handlePrice={handlePrice}
+          handleCost={handleCost}
+          handleTemplate={handleTemplate}
+          handleDescription={handleDescription}
           postTemplate={postTemplate}
+          // postPrices={postPrices}
           setShowDetails={setShowDetails}
           setAsideBody={setAsideBody}
           setAsideData={setAsideData}

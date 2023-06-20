@@ -25,7 +25,7 @@ const BoardElement = (data) => {
   document.setATSFromJSON = (e) => {
     setAtsNums(JSON.parse(e));
   };
-  const DataInitialized = !(Object.keys(data)?.length === 8);
+  const DataInitialized = !(Object.keys(data)?.length === 11);
 
   return DataInitialized ? (
     <div className="element">
@@ -130,7 +130,7 @@ const BoardElement = (data) => {
                       {data?.level}
                     </h6>
                   </div>
-                  <div className="element-object_detail d-flex a-centerl">
+                  <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">
                       Количество комнат:
                     </p>
@@ -202,7 +202,10 @@ const BoardElement = (data) => {
                   <div className="flex a-center">
                     <h6>Описание</h6>
                     {editDesc && (
-                      <button className="template" onClick={data?.postTemplate}>
+                      <button
+                        className="template"
+                        onClick={data?.handleTemplate}
+                      >
                         Заполнить по шаблону
                       </button>
                     )}
@@ -211,7 +214,10 @@ const BoardElement = (data) => {
                     {editDesc ? (
                       <button
                         className="edit"
-                        onClick={() => setEditDesc(!editDesc)}
+                        onClick={() => {
+                          data.postTemplate(data?.description);
+                          setEditDesc(!editDesc);
+                        }}
                       >
                         <img src={Save} alt="" />
                       </button>
@@ -239,16 +245,22 @@ const BoardElement = (data) => {
                 </div>
                 {showDesc && (
                   <div className="element_description a-start">
-                    <p
-                      contentEditable={editDesc}
+                    <textarea
+                      rows={5}
+                      readOnly={editDesc ? false : true}
                       style={
                         editDesc
-                          ? { background: "#F8F8F9", outline: "none" }
-                          : null
+                          ? {
+                              background: "#F8F8F9",
+                              outline: "none",
+                              width: "100%",
+                              border: "none",
+                            }
+                          : { width: "100%", outline: "none", border: "none" }
                       }
-                    >
-                      {data?.description}
-                    </p>
+                      onChange={(e) => data.handleDescription(e.target.value)}
+                      value={data?.description}
+                    />
                     <a
                       href={data?.model_3d}
                       style={{ marginTop: 16, display: "inline-block" }}
@@ -266,7 +278,10 @@ const BoardElement = (data) => {
                   {editPrice ? (
                     <button
                       className="edit"
-                      onClick={() => setEditPrice(!editPrice)}
+                      onClick={() => {
+                        setEditPrice(!editPrice);
+                        // data.postPrices();
+                      }}
                     >
                       <img src={Save} alt="" />
                     </button>
@@ -292,50 +307,70 @@ const BoardElement = (data) => {
                     >
                       <div className="element-object_detail d-flex a-center">
                         <p className="element-object_detail_title">Вид цены:</p>
-                        <h6
+                        <input
+                          readOnly={editPrice ? false : true}
                           style={
                             editPrice
-                              ? { background: "#F8F8F9", outline: "none" }
-                              : null
+                              ? {
+                                  background: "#F8F8F9",
+                                  outline: "none",
+                                  border: "none",
+                                }
+                              : {
+                                  outline: "none",
+                                  border: "none",
+                                }
                           }
                           className="element-object_detail_info"
                           id={e?.type_of_price}
-                          contentEditable={editPrice}
-                        >
-                          {e?.type_of_price_name}
-                        </h6>
+                          value={e?.type_of_price_name}
+                        />
                       </div>
                       <div className="element-object_detail d-flex a-center">
                         <p className="element-object_detail_title">
                           Текущая цена, м2:
                         </p>
-                        <h6
+                        <input
+                          readOnly={editPrice ? false : true}
                           style={
                             editPrice
-                              ? { background: "#F8F8F9", outline: "none" }
-                              : null
+                              ? {
+                                  background: "#F8F8F9",
+                                  outline: "none",
+                                  border: "none",
+                                }
+                              : {
+                                  outline: "none",
+                                  border: "none",
+                                }
                           }
                           className="element-object_detail_info"
-                          contentEditable={editPrice}
-                        >
-                          {e?.price}
-                        </h6>
+                          value={e?.price}
+                          onChange={(e) => data.handlePrice(e.target.value)}
+                        />
                       </div>
                       <div className="element-object_detail d-flex a-centerl">
                         <p className="element-object_detail_title">
                           Текущая стоимость:
                         </p>
-                        <h6
+                        <input
+                          readOnly={editPrice ? false : true}
                           style={
                             editPrice
-                              ? { background: "#F8F8F9", outline: "none" }
-                              : null
+                              ? {
+                                  background: "#F8F8F9",
+                                  outline: "none",
+                                  border: "none",
+                                }
+                              : {
+                                  outline: "none",
+                                  border: "none",
+                                }
                           }
                           className="element-object_detail_info"
-                          contentEditable={editPrice}
-                        >
-                          {e?.cost}
-                        </h6>
+                          value={e?.cost}
+                          onChange={(e) => data.handleCost(e.target.value)}
+                        />
                       </div>
                     </div>
                   ))}
