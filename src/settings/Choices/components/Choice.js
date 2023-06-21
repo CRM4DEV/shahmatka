@@ -46,27 +46,14 @@ const Choice = (props) => {
         <p>
           {selectedValue ? " :" : null} {selectedValue}
         </p>
-        {selectedValue ? (
-          <FontAwesomeIcon
-            icon={faTimes}
-            className="downIcon"
-            onClick={() => {
-              setSelectedValue();
-              setSelectedId("");
-            }}
-          />
-        ) : (
-          <FontAwesomeIcon
-            icon={select ? faAngleUp : faAngleDown}
-            className="downIcon"
-          />
-        )}
+        <FontAwesomeIcon
+          icon={select ? faAngleDown : faAngleUp}
+          className="downIcon"
+        />
       </div>
       <div
         className={
-          select && !selectedValue
-            ? "selectAction-options"
-            : "selectAction-options d-none"
+          select ? "selectAction-options" : "selectAction-options d-none"
         }
       >
         {props.options?.map((option) => (
@@ -75,6 +62,7 @@ const Choice = (props) => {
             className="selectAction-option"
             onClick={() => {
               handleClick(option);
+              setSelect(false);
             }}
             value={option.name}
           >

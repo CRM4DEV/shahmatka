@@ -5,7 +5,9 @@ const ShowLegend = (props) => {
     <div
       id="show_legend"
       className="show-legend"
-      onClick={props.onClickShowLegend}
+      onClick={() => {
+        props.handleLegend();
+      }}
     >
       <p>Показать легенду</p>
     </div>

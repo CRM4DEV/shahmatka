@@ -13,14 +13,9 @@ const Settings = (props) => {
   const [objectsData, setObjectsData] = useState([]);
   const [legendData, setLegendData] = useState([]);
   const [actionsData, setActionsData] = useState([]);
-  const [legend, setLegend] = useState();
 
   const setOpen = () => {
     setOpenChoice(!openChoice);
-  };
-
-  const setShowLegend = () => {
-    setLegend(!legend);
   };
 
   useEffect(() => {
@@ -49,9 +44,7 @@ const Settings = (props) => {
       try {
         const getResponses = await Promise.all(getRequests);
         const [settingsRes, filtersRes, objectsRes, legendRes] = getResponses;
-
         setSettingsData(settingsRes.data);
-        setLegend(settingsRes.data.legend);
         setFiltersData(filtersRes.data);
         setObjectsData(objectsRes.data);
         setLegendData(legendRes.data);
@@ -107,14 +100,34 @@ const Settings = (props) => {
     }
   };
 
+  // Post request for handling legend
+  const handleLegend = async () => {
+    try {
+      await axios.post(
+        "https://prog1.4dev.app/api/hs/restapi_v1/chess/settings",
+        {
+          legend: !settingsData.legend,
+        },
+        {
+          headers: {
+            Authorization: `${token}`,
+          },
+        },
+      );
+      setSettingsData({ ...settingsData, legend: !settingsData.legend });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <div className="settings">
       <Filters
         selectedId={props.selectedId}
         onClick={handleType}
         onClickHandleType={props.handleType}
+        handleLegend={handleLegend}
         onClikcOpen={setOpen}
-        onClickShowLegend={setShowLegend}
         settingTypes={settingsData.types}
         settingType={settingsData.type}
         actions={actionsData}
@@ -127,7 +140,7 @@ const Settings = (props) => {
         />
         <Others filtersData={filtersData} />
       </div>
-      {legend ? <Legend legendData={legendData} /> : null}
+      {settingsData.legend ? <Legend legendData={legendData} /> : null}
     </div>
   );
 };

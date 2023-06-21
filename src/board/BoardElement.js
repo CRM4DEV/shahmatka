@@ -21,11 +21,28 @@ const BoardElement = (data) => {
   const [editPrice, setEditPrice] = useState(false);
   const [openAts, setOpenAts] = useState(false);
   const [atsNums, setAtsNums] = useState(["ats1", "ats2", "ats3"]);
+  const [initialPos, setInitialPos] = useState(null);
+  const [initialSize, setInitialSize] = useState(null);
 
   document.setATSFromJSON = (e) => {
     setAtsNums(JSON.parse(e));
   };
-  const DataInitialized = !(Object.keys(data)?.length === 11);
+  const DataInitialized = !(Object.keys(data)?.length === 12);
+
+  const initial = (e) => {
+    let resizable = document.getElementById("Resizable");
+
+    setInitialPos(e.clientX);
+    setInitialSize(resizable.offsetWidth);
+  };
+
+  const resize = (e) => {
+    let resizable = document.getElementById("Resizable");
+
+    resizable.style.width = `${
+      parseInt(initialSize) + parseInt(e.clientX - initialPos)
+    }px`;
+  };
 
   return DataInitialized ? (
     <div className="element">
@@ -305,7 +322,7 @@ const BoardElement = (data) => {
                         marginBottom: 16,
                       }}
                     >
-                      <div className="element-object_detail d-flex a-center">
+                      <div className="element-object_detail d-flex column">
                         <p className="element-object_detail_title">Вид цены:</p>
                         <input
                           readOnly={editPrice ? false : true}
@@ -326,7 +343,7 @@ const BoardElement = (data) => {
                           value={e?.type_of_price_name}
                         />
                       </div>
-                      <div className="element-object_detail d-flex a-center">
+                      <div className="element-object_detail d-flex column">
                         <p className="element-object_detail_title">
                           Текущая цена, м2:
                         </p>
@@ -349,7 +366,7 @@ const BoardElement = (data) => {
                           onChange={(e) => data.handlePrice(e.target.value)}
                         />
                       </div>
-                      <div className="element-object_detail d-flex a-centerl">
+                      <div className="element-object_detail d-flex column">
                         <p className="element-object_detail_title">
                           Текущая стоимость:
                         </p>

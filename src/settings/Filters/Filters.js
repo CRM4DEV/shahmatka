@@ -9,9 +9,16 @@ const Filters = (props) => {
   return (
     <div className="filters d-flex a-center">
       <Actions actions={props.actions} />
-      <Select selected="Вид заявки" selectedId={props.selectedId} onClick={props.onClick} types={props.settingTypes} type={props.settingType} onClickHandleType={props.onClickHandleType} />
+      <Select
+        selected="Вид шахматки"
+        selectedId={props.selectedId}
+        onClick={props.onClick}
+        types={props.settingTypes}
+        type={props.settingType}
+        onClickHandleType={props.onClickHandleType}
+      />
       <Filter onClikcOpen={props.onClikcOpen} />
-      <ShowLegend onClickShowLegend={props.onClickShowLegend} />
+      <ShowLegend handleLegend={props.handleLegend} />
       <Kp />
     </div>
   );
