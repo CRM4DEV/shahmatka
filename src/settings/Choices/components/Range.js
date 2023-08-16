@@ -6,6 +6,7 @@ import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Range = (props) => {
   const [select, setSelect] = useState(false);
+  const [rangeValue, setRangeValue] = useState();
   const [selectedId, setSelectedId] = useState("");
   const [selectedValue, setSelectedValue] = useState("");
 

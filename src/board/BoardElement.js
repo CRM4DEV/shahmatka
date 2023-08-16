@@ -16,32 +16,22 @@ const BoardElement = (data) => {
       id: 2,
     },
   ];
+  const [click, setClick] = useState(0);
+  const [type, setType] = useState();
   const [showDesc, setShowDesc] = useState(true);
   const [editDesc, setEditDesc] = useState(false);
   const [editPrice, setEditPrice] = useState(false);
   const [openAts, setOpenAts] = useState(false);
   const [atsNums, setAtsNums] = useState(["ats1", "ats2", "ats3"]);
-  const [initialPos, setInitialPos] = useState(null);
-  const [initialSize, setInitialSize] = useState(null);
 
   document.setATSFromJSON = (e) => {
     setAtsNums(JSON.parse(e));
   };
-  const DataInitialized = !(Object.keys(data)?.length === 12);
+  const DataInitialized = !(Object.keys(data)?.length === 16);
 
-  const initial = (e) => {
-    let resizable = document.getElementById("Resizable");
-
-    setInitialPos(e.clientX);
-    setInitialSize(resizable.offsetWidth);
-  };
-
-  const resize = (e) => {
-    let resizable = document.getElementById("Resizable");
-
-    resizable.style.width = `${
-      parseInt(initialSize) + parseInt(e.clientX - initialPos)
-    }px`;
+  const toggleTypes = (index) => {
+    setClick(click + 1);
+    data.prices[index].showType = !data.prices[index].showType;
   };
 
   return DataInitialized ? (
@@ -297,7 +287,8 @@ const BoardElement = (data) => {
                       className="edit"
                       onClick={() => {
                         setEditPrice(!editPrice);
-                        // data.postPrices();
+                        data.postPrices(data.prices);
+                        setType(false);
                       }}
                     >
                       <img src={Save} alt="" />
@@ -312,7 +303,7 @@ const BoardElement = (data) => {
                   )}
                 </div>
                 <div className="a-start">
-                  {data?.prices?.map((e) => (
+                  {data?.prices?.map((e, i) => (
                     <div
                       className=""
                       style={{
@@ -322,26 +313,75 @@ const BoardElement = (data) => {
                         marginBottom: 16,
                       }}
                     >
-                      <div className="element-object_detail d-flex column">
+                      <div className="element-object_detail d-flex column relative">
                         <p className="element-object_detail_title">Вид цены:</p>
-                        <input
-                          readOnly={editPrice ? false : true}
-                          style={
-                            editPrice
-                              ? {
-                                  background: "#F8F8F9",
-                                  outline: "none",
-                                  border: "none",
-                                }
-                              : {
-                                  outline: "none",
-                                  border: "none",
-                                }
-                          }
-                          className="element-object_detail_info"
-                          id={e?.type_of_price}
-                          value={e?.type_of_price_name}
-                        />
+                        <div className="flex a-center">
+                          <input
+                            readOnly={editPrice ? false : true}
+                            style={
+                              editPrice
+                                ? {
+                                    background: "#F8F8F9",
+                                    outline: "none",
+                                    border: "none",
+                                  }
+                                : {
+                                    outline: "none",
+                                    border: "none",
+                                  }
+                            }
+                            className="element-object_detail_info"
+                            id={e?.type_of_price}
+                            value={e?.type_of_price_name}
+                          />
+                          <img
+                            src={Angle}
+                            alt=""
+                            onClick={() => {
+                              toggleTypes(i);
+                            }}
+                            style={
+                              type && editPrice
+                                ? {
+                                    transform: "rotate(180deg)",
+                                  }
+                                : {}
+                            }
+                          />
+                        </div>
+                        {editPrice && e?.showType && (
+                          <div
+                            className="select_type"
+                            style={{
+                              zIndex: 2,
+                              boxShadow: "1px 1px 30px 0px #1B272F0D",
+                              fontSize: 14,
+                              padding: "8px 0",
+                              position: "absolute",
+                              top: "100%",
+                              background: "white",
+                            }}
+                          >
+                            {data.typeValues?.map((type) => (
+                              <div
+                                id={type.value}
+                                className="type"
+                                style={{
+                                  marginBottom: 8,
+                                  padding: "0 8px",
+                                  cursor: "pointer",
+                                }}
+                                onClick={(e) => {
+                                  toggleTypes(i);
+                                  data.handleTypeOfPrice(e, i);
+                                  setType(false);
+                                }}
+                              >
+                                {type.label}
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                       <div className="element-object_detail d-flex column">
                         <p className="element-object_detail_title">
@@ -363,7 +403,7 @@ const BoardElement = (data) => {
                           }
                           className="element-object_detail_info"
                           value={e?.price}
-                          onChange={(e) => data.handlePrice(e.target.value)}
+                          onChange={(e) => data.handlePrice(e.target.value, i)}
                         />
                       </div>
                       <div className="element-object_detail d-flex column">
@@ -386,7 +426,7 @@ const BoardElement = (data) => {
                           }
                           className="element-object_detail_info"
                           value={e?.cost}
-                          onChange={(e) => data.handleCost(e.target.value)}
+                          onChange={(e) => data.handleCost(e.target.value, i)}
                         />
                       </div>
                     </div>
@@ -516,7 +556,12 @@ const BoardElement = (data) => {
                       )}
                       <button
                         className="copy"
-                        style={{ background: "transparent", border: "none" }}
+                        id={`open_reserv_${data.id}`}
+                        style={{
+                          background: "transparent",
+                          border: "none",
+                          cursor: "pointer",
+                        }}
                       >
                         <img src={Copy} alt="" />
                       </button>

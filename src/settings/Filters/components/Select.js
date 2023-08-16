@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
-import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Select = (props) => {
   const [select, setSelect] = useState(false);
@@ -16,12 +15,8 @@ const Select = (props) => {
 
   // Handling type of view authomaticaly when props.type changes
   useEffect(() => {
-    props.types?.map((type) =>
-      type === props.type ? handleClick(type) : null,
-    );
-    props.types?.map((type) =>
-      type === props.type ? setSelectedValue(type) : null,
-    );
+    props.types?.map((type) => type === props.type && handleClick(type));
+    props.types?.map((type) => type === props.type && setSelectedValue(type));
   }, [props.type]);
 
   return (

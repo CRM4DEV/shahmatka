@@ -1,6 +1,7 @@
 import React from "react";
 import SelectOther from "../Filters/components/SelectOther";
 import Range from "../Choices/components/Range";
+import SelectCheckbox from "../Filters/components/SelectCheckbox";
 
 const Others = (props) => {
   return (
@@ -10,15 +11,15 @@ const Others = (props) => {
         types={props.filtersData.statuses}
         type={props.filtersData.status}
       />
-      <SelectOther
+      <SelectCheckbox
         selected="Количество комнат"
         types={props.filtersData.room_amounts}
         type={props.filtersData.room_amount_choosed}
       />
-      <SelectOther
+      <SelectCheckbox
         selected="Планировка"
         types={props.filtersData.layouts}
-        type={props.filtersData.layout_choosed}
+        // type={props.filtersData.layout_choosed}
       />
       <Range
         selected="Общая площадь"

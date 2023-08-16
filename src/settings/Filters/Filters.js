@@ -12,9 +12,9 @@ const Filters = (props) => {
       <Select
         selected="Вид шахматки"
         selectedId={props.selectedId}
-        onClick={props.onClick}
         types={props.settingTypes}
         type={props.settingType}
+        onClick={props.onClick}
         onClickHandleType={props.onClickHandleType}
       />
       <Filter onClikcOpen={props.onClikcOpen} />

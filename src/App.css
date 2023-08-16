@@ -712,6 +712,7 @@ input {
 }
 
 .element-object_information .element-object_detail .element-object_detail_info {
+  margin-right: 12px;
   color: #0A0501;
   font-size: 14px;
   font-weight: 400;
@@ -894,4 +895,13 @@ input {
 
 .template img{
   margin-right: 8px;
+}
+
+.type:hover{
+  background-color:#127CCA;
+  color: white;
+}
+
+.relative{
+  position: relative;
 }

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
-import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Choice = (props) => {
   const [select, setSelect] = useState(false);
@@ -10,24 +9,30 @@ const Choice = (props) => {
   const [selectedValue, setSelectedValue] = useState();
 
   const handleClick = (e) => {
-    setSelectedValue(e.name);
+    props.onClick(e.id);
     setSelectedId(e.id);
+    setSelectedValue(e.name);
+    if (props.post === "districts") {
+      props.onClickHandleJK(e.id);
+    } else if (props.post === "objects") {
+      props.onClickHandleGP(e.id);
+    } else {
+      props.handleSection(e.id);
+    }
   };
 
   useEffect(() => {
-    props.options?.map((option) =>
-      option.selected == true ? setSelectedId(option.id) : null,
+    props.options?.find(
+      (option) => option.selected === true && handleClick(option),
     );
+  }, [props.selectedId, props.selected]);
 
-    props.options?.map((option) =>
-      option.selected == true ? setSelectedValue(option.name) : null,
+  useEffect(() => {
+    const selectedOption = props.options?.find(
+      (option) => option.selected === true,
     );
-
-    props.title === "Выбор подъезда" &&
-      props.options?.map((option) =>
-        option.selected === true ? props.setSection(option.name) : null,
-      );
-  }, [props]);
+    selectedOption && props.onClick(selectedOption.id);
+  }, []);
 
   return (
     <div className="selectAction selectAction2">
@@ -60,6 +65,7 @@ const Choice = (props) => {
           <div
             key={option.id}
             className="selectAction-option"
+            id={option.id}
             onClick={() => {
               handleClick(option);
               setSelect(false);

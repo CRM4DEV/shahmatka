@@ -2,6 +2,7 @@ import React, { useState, memo, useEffect } from "react";
 import Flat from "./Flat/Flat";
 import BoardElement from "./BoardElement";
 import axios from "axios";
+import { type } from "@testing-library/user-event/dist/type";
 
 const Board = (data) => {
   const [asideData, setAsideData] = useState();
@@ -9,8 +10,8 @@ const Board = (data) => {
   const [asideAd, setAsideAd] = useState();
   const [showDetails, setShowDetails] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
-  const [panel, hidePanel] = useState(false);
   const [template, setTemplate] = useState();
+  const [typeValues, setTypeValues] = useState();
 
   // Static data
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
@@ -31,27 +32,50 @@ const Board = (data) => {
     setAsideObject({ ...asideObject, description: e });
   };
 
-  const handleCost = (e) => {
+  const handlePrice = (e, i) => {
+    const updatedPrices = [...asideObject.prices];
+    updatedPrices[i] = {
+      ...updatedPrices[i],
+      price: e,
+    };
+
     setAsideObject({
       ...asideObject,
-      prices: asideObject?.prices?.map((elem) => ({ ...elem, cost: e })),
+      prices: updatedPrices,
     });
   };
 
-  const handlePrice = (e) => {
+  const handleCost = (e, i) => {
+    const updatedPrices = [...asideObject.prices];
+    updatedPrices[i] = {
+      ...updatedPrices[i],
+      cost: e,
+    };
+
     setAsideObject({
       ...asideObject,
-      prices: asideObject?.prices?.map((elem) => ({ ...elem, price: e })),
+      prices: updatedPrices,
     });
   };
 
-  console.log(asideObject?.prices);
+  const handleTypeOfPrice = (e, i) => {
+    const updatedPrices = [...asideObject.prices];
+    updatedPrices[i] = {
+      ...updatedPrices[i],
+      type_of_price: e.target.id,
+      type_of_price_name: e.target.innerHTML,
+    };
+    setAsideObject({
+      ...asideObject,
+      prices: updatedPrices,
+    });
+  };
 
   // Post template with aside_save
   const postTemplate = async () => {
     try {
       // Await var idi
-      axios.post(
+      await axios.post(
         "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
         {
           id: asideBody.id,
@@ -70,7 +94,7 @@ const Board = (data) => {
   };
 
   // Post prices with aside_save
-  const postPrices = async () => {
+  const postPrices = async (e) => {
     try {
       axios.post(
         "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
@@ -79,7 +103,7 @@ const Board = (data) => {
           data: [
             {
               field: "prices",
-              value: [asideObject.prices],
+              value: asideObject.prices,
             },
           ],
         },
@@ -114,7 +138,24 @@ const Board = (data) => {
       }
     };
 
+    const fetchValues = async () => {
+      try {
+        // Await var idi
+        const types = await axios.post(
+          "https://prog1.4dev.app/api/hs/restapi_v1/chess/get_values",
+          {
+            field: "type_of_price",
+          },
+          { headers },
+        );
+        setTypeValues(types.data.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
     fetchData();
+    fetchValues();
   }, [asideBody]);
 
   return (
@@ -132,7 +173,7 @@ const Board = (data) => {
                       : "flat_column d-flex"
                   }
                 >
-                  {!panel && (
+                  {!data.panel && (
                     <div
                       className="board-flats_num d-flex"
                       style={
@@ -222,6 +263,7 @@ const Board = (data) => {
                                 key={i}
                                 selectedId={data.selectedId}
                                 setAsideBody={setAsideBody}
+                                coloredBg={data.coloredBg}
                                 {...elem}
                                 onClick={(e) => {
                                   setShowDetails(true);
@@ -229,7 +271,7 @@ const Board = (data) => {
                               />
                             ),
                         )}
-                        {data.selectedId === "Плитка" ||
+                        {(data.showTotal && data.selectedId === "Плитка") ||
                           (data.selectedId === "Плитка+" ? null : (
                             <div className="total_elem d-flex column a-center j-center">
                               {data.totals.horizontal &&
@@ -288,10 +330,12 @@ const Board = (data) => {
         <BoardElement
           handlePrice={handlePrice}
           handleCost={handleCost}
+          handleTypeOfPrice={handleTypeOfPrice}
+          postPrices={postPrices}
+          typeValues={typeValues}
           handleTemplate={handleTemplate}
           handleDescription={handleDescription}
           postTemplate={postTemplate}
-          // postPrices={postPrices}
           setShowDetails={setShowDetails}
           setAsideBody={setAsideBody}
           setAsideData={setAsideData}
@@ -299,15 +343,16 @@ const Board = (data) => {
           setAsideAd={setAsideAd}
           isActive={activeTab}
           onClick={setActiveTab}
+          id={asideBody.id}
           {...asideData}
           {...asideObject}
           {...asideAd}
         />
       )}
       <button
-        style={panel ? { transform: "rotate(180deg)" } : {}}
+        style={data.panel ? { transform: "rotate(180deg)" } : {}}
         className="hide_sidePanel"
-        onClick={() => hidePanel(!panel)}
+        onClick={() => data.handleTitleNames()}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

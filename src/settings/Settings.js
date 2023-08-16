@@ -48,15 +48,19 @@ const Settings = (props) => {
         setFiltersData(filtersRes.data);
         setObjectsData(objectsRes.data);
         setLegendData(legendRes.data);
+        props.setShowTotal(settingsRes.data.show_total);
+        props.setColoredBg(settingsRes.data.colored_background);
+        props.setShowNames(settingsRes.data.setShowNames);
+        props.hidePanel(settingsRes.data.show_card_names);
       } catch (error) {
         console.error(error);
       }
 
       // Post request for Actions(Действия)
       const postBody = {
-        district: "a8e3c2c7-4917-11e8-8321-00155d000276",
-        object: "c0306829-4919-11e8-8321-00155d000276",
-        section: "c528c3c7-491b-11e8-8321-00155d000276",
+        district: props.selectedDistrict,
+        object: props.selectedObject,
+        section: props.section,
       };
 
       const postApiUrl =
@@ -120,6 +124,71 @@ const Settings = (props) => {
     }
   };
 
+  const handleJK = async (e) => {
+    try {
+      await axios
+        .get(
+          `https://prog1.4dev.app/api/hs/restapi_v1/chess/objects?type=district&id=${e}`,
+          {
+            headers: {
+              Authorization: `${token}`,
+            },
+          },
+        )
+        .then((res) => {
+          setObjectsData({
+            ...objectsData,
+            districts: res.data.districts,
+            objects: res.data.objects,
+            sections: res.data.sections,
+          });
+          props.setSelectedDistrict(e);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleGP = async (e) => {
+    try {
+      await axios
+        .get(
+          `https://prog1.4dev.app/api/hs/restapi_v1/chess/objects?type=object&id=${e}`,
+          {
+            headers: {
+              Authorization: `${token}`,
+            },
+          },
+        )
+        .then((res) => {
+          setObjectsData({ ...objectsData, objects: res.data.objects });
+          props.setSelectedObject(e);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleSection = async (e) => {
+    try {
+      await axios
+        .get(
+          `https://prog1.4dev.app/api/hs/restapi_v1/chess/objects?type=section&id=${e}`,
+          {
+            headers: {
+              Authorization: `${token}`,
+            },
+          },
+        )
+        .then((res) => {
+          setObjectsData({ ...objectsData, sections: res.data.sections });
+          props.setSection(e);
+        });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <div className="settings">
       <Filters
@@ -134,8 +203,18 @@ const Settings = (props) => {
       />
       <div className={openChoice ? "" : "d-none"}>
         <Choices
+          postdata={props.postData}
           open={openChoice}
           {...objectsData}
+          selectedId={props.selectedId}
+          selectedDistrict={props.selectedDistrict}
+          selectedObject={props.selectedObject}
+          section={props.section}
+          handleJK={handleJK}
+          handleGP={handleGP}
+          handleSection={handleSection}
+          onClickHandleJK={props.onClickHandleJK}
+          onClickHandleGP={props.onClickHandleGP}
           setSection={props.setSection}
         />
         <Others filtersData={filtersData} />

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
-import { faTimes } from "@fortawesome/free-solid-svg-icons";
 
 const Select = (props) => {
   const [select, setSelect] = useState(false);
@@ -16,11 +15,11 @@ const Select = (props) => {
 
   useEffect(() => {
     props.types?.map((type) =>
-      type === props.type ? setSelectedId(type) : null,
+      type.value === props.type ? setSelectedId(type.value) : null,
     );
 
     props.types?.map((type) =>
-      type === props.type ? setSelectedValue(type) : null,
+      type.value === props.type ? setSelectedValue(type.value) : null,
     );
   }, [props]);
 
@@ -39,7 +38,7 @@ const Select = (props) => {
       >
         <p>{props.selected}</p>
         <p>
-          {selectedValue ? " :" : null} {selectedValue}
+          {selectedId ? " :" : null} {selectedValue}
         </p>
         <FontAwesomeIcon
           icon={select ? faAngleDown : faAngleUp}
@@ -58,6 +57,7 @@ const Select = (props) => {
             onClick={() => {
               handleClick(type.label);
               setSelect(false);
+              // props.onClick(type.value);
             }}
             value={type.value}
           >

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-// import { AreaIcon, BalconyIcon } from "../../icons";
 
 const Flat = (props) => {
   const [color, setColor] = useState(props.bar_color);
@@ -23,21 +22,15 @@ const Flat = (props) => {
   return props.selectedId === "Плитка+" ? (
     <div
       className="flat flex a-center j-center"
-      style={
-        props.selectedId === "Плитка"
-          ? { background: `white` }
-          : props.selectedId === "Плитка+"
-          ? {
-              background: `${color}`,
-              minWidth: 60,
-              height: 60,
-              color: "#1B272F",
-              fontWeight: 700,
-              fontSize: 24,
-              position: "relative",
-            }
-          : { background: `${color}` }
-      }
+      style={{
+        background: props.coloredBg ? `${color}` : `white`,
+        minWidth: 60,
+        height: 60,
+        color: "#1B272F",
+        fontWeight: 700,
+        fontSize: 24,
+        position: "relative",
+      }}
       onClick={() => {
         showDetails(!details);
       }}
@@ -48,13 +41,16 @@ const Flat = (props) => {
           className="flat"
           id={props.id}
           style={{
-            background: `white`,
+            background: !props.coloredBg ? `${color}` : `white`,
             position: "absolute",
             top: "50%",
             left: "50%",
             zIndex: 2,
           }}
-          onClick={props.onClick}
+          onClick={() => {
+            props.onClick();
+            showDetails(!details);
+          }}
         >
           <div className="flat-top d-flex a-center j-center">
             <div className="flat-sale flat-top_detail">
@@ -119,13 +115,7 @@ const Flat = (props) => {
     <div
       className="flat"
       id={props.id}
-      style={
-        props.selectedId === "Плитка"
-          ? { background: `white` }
-          : {
-              background: `${color}`,
-            }
-      }
+      style={{ background: props.coloredBg ? `${color}` : `white` }}
       onClick={props.onClick}
     >
       <div

@@ -21,7 +21,14 @@ const TableElement = (object) => {
   return (
     <tr className="table_values flex a-center" id={object.id}>
       {object.values?.map((obj) => (
-        <td className="table_name" style={{ background: `${color}` }}>
+        <td
+          className="table_name"
+          style={{
+            background: object.coloredBg ? `${color}` : `white`,
+            borderLeft:
+              obj.title === "status" && `4px solid ${object.bar_color}`,
+          }}
+        >
           {obj.value}
         </td>
       ))}
