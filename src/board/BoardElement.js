@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { KpIcon, Menu, Copy, Pen, Angle, Save, Phone } from "../icons";
 
 const BoardElement = (data) => {
+  console.log(data, "boardelement")
+  console.log(data.showDetails, "data.showDetails")
+  const divRef = useRef(null);
   const tabs = [
     {
       title: "Объект",
@@ -24,10 +27,34 @@ const BoardElement = (data) => {
   const [openAts, setOpenAts] = useState(false);
   const [atsNums, setAtsNums] = useState(["ats1", "ats2", "ats3"]);
 
+  const handleClick = (id) => {
+    // Проверяем, доступен ли объект window.external
+    if (window.external && typeof window.external.ВнешнееСобытие === "function") {
+      window.external.ВнешнееСобытие("КнопкаНажата", id);
+    } else {
+      console.log("Нажата кнопка с ID:", id);
+    }
+  }
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (divRef.current && !divRef.current.contains(event.target)) {
+        console.log("Clicked outside the div");
+        setOpenAts(false);
+      }
+    }
+
+    document.addEventListener("click", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, [])
+
   document.setATSFromJSON = (e) => {
     setAtsNums(JSON.parse(e));
   };
-  const DataInitialized = !(Object.keys(data)?.length === 16);
+  const DataInitialized = !(Object?.keys(data)?.length === 19);
 
   const toggleTypes = (index) => {
     setClick(click + 1);
@@ -35,10 +62,10 @@ const BoardElement = (data) => {
   };
 
   return DataInitialized ? (
-    <div className="element">
+    <div className="element" style={data.showDetails ? {right: 0} : {right:"-100%"}}>
       <div className="element-overview_info d-flex">
         <div className="element-images">
-          {data?.images?.map((img) => (
+          {data?.side?.images?.map((img) => (
             <div className="element-img" key={img}>
               <img src={img} alt="" />
             </div>
@@ -47,7 +74,7 @@ const BoardElement = (data) => {
         <div className="element-details">
           <div>
             <h6 className="element-name flex j-between">
-              {data?.name}
+              {data?.side?.name}
               <button
                 style={{ background: "transparent", border: "none" }}
                 onClick={() => {
@@ -63,14 +90,15 @@ const BoardElement = (data) => {
             </h6>
             <div className="element-status d-flex a-center">
               <h6>Статус:</h6>
-              <p>{data?.status}</p>
+              <p>{data?.side?.status}</p>
             </div>
             <div className="element-actions d-flex a-center">
-              {data?.buttons?.map((btn) => (
+              {data?.side?.buttons?.map((btn) => (
                 <button
                   className="element-action"
                   id={btn?.value}
                   key={btn?.value}
+                  onClick={() => handleClick(btn?.value)}
                 >
                   {btn?.label}
                 </button>
@@ -90,7 +118,7 @@ const BoardElement = (data) => {
       <div className="element-body">
         <div
           className="element-status_line"
-          style={{ background: `${data?.bar_color}` }}
+          style={{ background: `${data?.object?.bar_color}` }}
         ></div>
         <div className="element-tabs_settings d-flex a-center j-between">
           <div className="element-tabs d-flex a-center">
@@ -126,7 +154,7 @@ const BoardElement = (data) => {
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Этаж:</p>
                     <h6 className="element-object_detail_info">
-                      {data?.floor}
+                      {data?.object?.floor}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
@@ -134,7 +162,7 @@ const BoardElement = (data) => {
                       Количество уровней:
                     </p>
                     <h6 className="element-object_detail_info">
-                      {data?.level}
+                      {data?.object?.level}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
@@ -142,7 +170,7 @@ const BoardElement = (data) => {
                       Количество комнат:
                     </p>
                     <h6 className="element-object_detail_info">
-                      {data?.room_amount}
+                      {data?.object?.room_amount}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex column">
@@ -151,7 +179,7 @@ const BoardElement = (data) => {
                       className="element-object_detail_info"
                       style={{ padding: 0, wordBreak: "break-all" }}
                     >
-                      {data?.layout}
+                      {data?.object?.layout}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
@@ -159,7 +187,7 @@ const BoardElement = (data) => {
                       Жилая площадь, м2:
                     </p>
                     <h6 className="element-object_detail_info">
-                      {data?.living_area}
+                      {data?.object?.living_area}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
@@ -167,37 +195,37 @@ const BoardElement = (data) => {
                       Общая площадь, м2:
                     </p>
                     <h6 className="element-object_detail_info">
-                      {data?.total_area}
+                      {data?.object?.total_area}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Отделка:</p>
                     <h6 className="element-object_detail_info">
-                      {data?.finishing}
+                      {data?.object?.finishing}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Санузел:</p>
                     <h6 className="element-object_detail_info">
-                      {data?.bathroom}
+                      {data?.object?.bathroom}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Балконы, м2:</p>
                     <h6 className="element-object_detail_info">
-                      {data?.balcony}
+                      {data?.object?.balcony}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Лоджии, м2:</p>
                     <h6 className="element-object_detail_info">
-                      {data?.loggia}
+                      {data?.object?.loggia}
                     </h6>
                   </div>
                   <div className="element-object_detail d-flex a-center">
                     <p className="element-object_detail_title">Террасы, м2:</p>
                     <h6 className="element-object_detail_info">
-                      {data?.terrace}
+                      {data?.object?.terrace}
                     </h6>
                   </div>
                 </div>
@@ -211,7 +239,7 @@ const BoardElement = (data) => {
                     {editDesc && (
                       <button
                         className="template"
-                        onClick={data?.handleTemplate}
+                        onClick={data?.object?.handleTemplate}
                       >
                         Заполнить по шаблону
                       </button>
@@ -222,7 +250,7 @@ const BoardElement = (data) => {
                       <button
                         className="edit"
                         onClick={() => {
-                          data.postTemplate(data?.description);
+                          data.postTemplate(data?.object?.description);
                           setEditDesc(!editDesc);
                         }}
                       >
@@ -266,10 +294,10 @@ const BoardElement = (data) => {
                           : { width: "100%", outline: "none", border: "none" }
                       }
                       onChange={(e) => data.handleDescription(e.target.value)}
-                      value={data?.description}
+                      value={data?.object?.description}
                     />
                     <a
-                      href={data?.model_3d}
+                      href={data?.object?.model_3d}
                       style={{ marginTop: 16, display: "inline-block" }}
                     >
                       3D-модель квартиры
@@ -303,7 +331,7 @@ const BoardElement = (data) => {
                   )}
                 </div>
                 <div className="a-start">
-                  {data?.prices?.map((e, i) => (
+                  {data?.object?.prices?.map((e, i) => (
                     <div
                       className=""
                       style={{
@@ -444,19 +472,19 @@ const BoardElement = (data) => {
                         Сумма продажи:
                       </p>
                       <h6 className="element-object_detail_info">
-                        {data?.sale_amount}
+                        {data?.object?.sale_amount}
                       </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">Оплачено:</p>
                       <h6 className="element-object_detail_info">
-                        {data?.paid}
+                        {data?.object?.paid}
                       </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">Долг:</p>
                       <h6 className="element-object_detail_info">
-                        {data?.debt}
+                        {data?.object?.debt}
                       </h6>
                     </div>
                   </div>
@@ -475,7 +503,7 @@ const BoardElement = (data) => {
                     </div>
                     <div className="discount discount_size">Размер скидки</div>
                   </div>
-                  {data?.discounts?.map((discount) => (
+                  {data?.object?.discounts?.map((discount) => (
                     <div className="flex a-start">
                       <div className="discount discount_name">
                         {discount.name}
@@ -509,20 +537,22 @@ const BoardElement = (data) => {
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">Клиент:</p>
                       <h6 className="element-object_detail_info">
-                        {data?.client}
+                        {data?.object?.client}
                       </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
                       <p className="element-object_detail_title">Телефон:</p>
                       <div className="flex a-center">
                         <h6 className="element-object_detail_info">
-                          {data?.phone}
+                          {data?.object?.phone}
                         </h6>
-                        <div className="call_client">
+                        <div className="call_client" ref={divRef}>
                           <button
                             className="call"
-                            id={`client_call_${data?.phone}`}
-                            onClick={() => setOpenAts(!openAts)}
+                            id={`client_call_${data?.object?.phone}`}
+                            onClick={() => {
+                              setOpenAts(!openAts);
+                            }}
                           >
                             <img src={Phone} alt="" />
                           </button>
@@ -531,7 +561,7 @@ const BoardElement = (data) => {
                               {atsNums?.map((ats) => (
                                 <div
                                   className="ats"
-                                  id={`ATS_call_${ats}_${data?.number}`}
+                                  id={`ATS_call_${ats}_${data?.object?.number}`}
                                   onClick={() => setOpenAts(false)}
                                 >
                                   {ats}
@@ -546,12 +576,12 @@ const BoardElement = (data) => {
                       <p className="element-object_detail_title">
                         Бронирование:
                       </p>
-                      {data?.reservation?.label.trim() === "" ? null : (
+                      {data?.object?.reservation?.label.trim() === "" ? null : (
                         <h6
                           className="element-object_detail_info"
-                          id={data?.reservation?.value}
+                          id={data?.object?.reservation?.value}
                         >
-                          {data?.reservation?.label}
+                          {data?.object?.reservation?.label}
                         </h6>
                       )}
                       <button
@@ -571,7 +601,7 @@ const BoardElement = (data) => {
                         Дата оформления сделки:
                       </p>
                       <h6 className="element-object_detail_info">
-                        {data?.deal_date}
+                        {data?.object?.deal_date}
                       </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
@@ -579,7 +609,7 @@ const BoardElement = (data) => {
                         Автор сделки:
                       </p>
                       <h6 className="element-object_detail_info">
-                        {data?.autor}
+                        {data?.object?.autor}
                       </h6>
                     </div>
                     <div className="element-object_detail d-flex a-center">
@@ -587,7 +617,7 @@ const BoardElement = (data) => {
                         Ответственный:
                       </p>
                       <h6 className="element-object_detail_info">
-                        {data?.responsible}
+                        {data?.object?.responsible}
                       </h6>
                     </div>
                   </div>
@@ -598,7 +628,7 @@ const BoardElement = (data) => {
         ) : data.isActive === 1 ? (
           <div className="ad_section">
             <div className="element-main_information">
-              {data?.ads?.map((ad) => (
+              {data?.ad?.ads?.map((ad) => (
                 <div className="element-object_information">
                   <div className="element-title__action d-flex a-center j-between">
                     <h6>{ad.label}</h6>
@@ -626,7 +656,7 @@ const BoardElement = (data) => {
                           className="element-object_detail_info"
                           id={field?.value_name}
                         >
-                          {field?.value}
+                          {field?.value ? `: ${field?.value}` : ""}
                         </h6>
                       </div>
                     ))}

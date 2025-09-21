@@ -8,28 +8,37 @@ const Others = (props) => {
     <div className="others">
       <SelectOther
         selected="Статус"
-        types={props.filtersData.statuses}
-        type={props.filtersData.status}
+        types={props?.filters?.statuses}
+        type={props?.filters?.status}
+        onClick={props.handleStatus}
       />
       <SelectCheckbox
         selected="Количество комнат"
-        types={props.filtersData.room_amounts}
-        type={props.filtersData.room_amount_choosed}
+        open={props.open}
+        types={props?.filters?.room_amounts}
+        type={props?.filters?.room_amount_choosed}
+        onClick={props.handleRooms}
       />
       <SelectCheckbox
         selected="Планировка"
-        types={props.filtersData.layouts}
-        // type={props.filtersData.layout_choosed}
+        open={props.open}
+        types={props?.filters?.layouts}
+        type={props?.filters?.layout_choosed}
+        onClick={props.handlePlan}
       />
       <Range
-        selected="Общая площадь"
-        max={props.filtersData.total_area_max}
-        min={props.filtersData.total_area_min}
+        selected="Площадь:"
+        max={props?.filters?.total_area_max}
+        min={props?.filters?.total_area_min}
+        setMin={props.setMinArea}
+        setMax={props.setMaxArea}
       />
       <Range
-        selected="Стоимость"
-        max={props.filtersData.cost_max}
-        min={props.filtersData.cost_min}
+        selected="Стоимость:"
+        max={props?.filters?.cost_max}
+        min={props?.filters?.cost_min}
+        setMin={props.setMinCost}
+        setMax={props.setMaxCost}
       />
     </div>
   );

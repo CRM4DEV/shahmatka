@@ -9,19 +9,23 @@ const Select = (props) => {
   const [selectedValue, setSelectedValue] = useState("");
 
   const handleClick = (e) => {
-    setSelectedValue(e);
-    setSelectedId(e);
+    props.onClick(e);
+    setSelectedId(e.value);
+    setSelectedValue(e.label);
   };
 
   useEffect(() => {
-    props.types?.map((type) =>
-      type.value === props.type ? setSelectedId(type.value) : null,
+    props?.types?.map((type) =>
+      type.value === props?.type ? handleClick(type) : null,
     );
+  }, [props.type]);
 
-    props.types?.map((type) =>
-      type.value === props.type ? setSelectedValue(type.value) : null,
-    );
-  }, [props]);
+  const handleSelect = (id) => {
+    document.action_container = `{"${props.selected}": "${id}"}`;
+    document.getElementById("action_trigger_main").click();
+    console.log(document.action_container, "rrenka");
+    return document.action_container;
+  };
 
   return (
     <div className="selectAction selectAction2">
@@ -37,9 +41,16 @@ const Select = (props) => {
         }}
       >
         <p>{props.selected}</p>
-        <p>
-          {selectedId ? " :" : null} {selectedValue}
-        </p>
+        {selectedValue.length <= 5 ? (
+          <p>
+            {selectedId ? " :" : null} {selectedValue}
+          </p>
+        ) : (
+          <p className="truncate">
+            {selectedId ? " :" : null} {selectedValue.slice(0, 3)}...
+          </p>
+        )}
+
         <FontAwesomeIcon
           icon={select ? faAngleDown : faAngleUp}
           className="downIcon"
@@ -55,11 +66,12 @@ const Select = (props) => {
             key={type.value}
             className="selectAction-option"
             onClick={() => {
-              handleClick(type.label);
+              handleClick(type);
               setSelect(false);
-              // props.onClick(type.value);
+              handleSelect(type?.value)
             }}
             value={type.value}
+            id={type.value}
           >
             <p>{type.label}</p>
           </div>

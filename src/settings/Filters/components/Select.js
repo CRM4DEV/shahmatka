@@ -6,18 +6,23 @@ import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 const Select = (props) => {
   const [select, setSelect] = useState(false);
   const [selectedValue, setSelectedValue] = useState("");
-
+  
   const handleClick = (e) => {
     setSelectedValue(e);
-    props.onClick(e);
-    props.onClickHandleType(e);
   };
 
-  // Handling type of view authomaticaly when props.type changes
+  // // Handling type of view authomaticaly when props.type changes
   useEffect(() => {
-    props.types?.map((type) => type === props.type && handleClick(type));
+    // props.types?.map((type) => type === props.type && handleClick(type));
     props.types?.map((type) => type === props.type && setSelectedValue(type));
   }, [props.type]);
+
+  const handleType = (id) => {
+    document.action_container = `{"type":"${id}"}`;
+    document.getElementById('action_trigger_main').click();
+    console.log(document.action_container)
+    return document.action_container
+  }
 
   return (
     <div
@@ -48,15 +53,19 @@ const Select = (props) => {
       </div>
       <div
         className={
-          select ? "selectAction-options" : "selectAction-options d-none"
+          select ? "selectAction-options" : "selectAction-options opacityHide"
         }
       >
         {props.types?.map((type) => (
           <div
-            key={type}
             className="selectAction-option"
-            onClick={() => handleClick(type)}
             value={type}
+            onClick={() =>{
+              props.handleType(type); 
+              handleClick(type)
+              handleType(type)
+              console.log(2)
+            }}
           >
             <p>{type}</p>
           </div>

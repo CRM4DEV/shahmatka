@@ -1,8 +1,6 @@
 import React, { useState, memo, useEffect } from "react";
 import Flat from "./Flat/Flat";
 import BoardElement from "./BoardElement";
-import axios from "axios";
-import { type } from "@testing-library/user-event/dist/type";
 
 const Board = (data) => {
   const [asideData, setAsideData] = useState();
@@ -12,7 +10,6 @@ const Board = (data) => {
   const [activeTab, setActiveTab] = useState(0);
   const [template, setTemplate] = useState();
   const [typeValues, setTypeValues] = useState();
-
   // Static data
   const token = "a69fc66c-05fe-4161-80fa-278c400f3160";
   const headers = {
@@ -23,6 +20,46 @@ const Board = (data) => {
   const [asideBody, setAsideBody] = useState({
     id: "",
   });
+
+  // POST requests
+  // const fetchData = async (e) => {
+  //   console.log(e);
+  //   const postApiUrls = [
+  //     "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside",
+  //     "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_object",
+  //     "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_ad",
+  //     "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_get_description",
+  //   ];
+  //   try {
+  //     const postRequests = postApiUrls.map((url) =>
+  //       axios.post(url, e, { headers }),
+  //     );
+  //     const postResponses = await Promise.all(postRequests);
+  //     const [asideData, asideObject, asideAd, asideTemplate] = postResponses;
+  //     setAsideData(asideData.data);
+  //     setAsideObject(asideObject.data);
+  //     setAsideAd(asideAd.data);
+  //     setTemplate(asideTemplate.data.data);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
+
+  // const fetchValues = async (e) => {
+  //   try {
+  //     // Await var idi
+  //     const types = await axios.post(
+  //       "https://prog1.4dev.app/api/hs/restapi_v1/chess/get_values",
+  //       {
+  //         field: "type_of_price",
+  //       },
+  //       { headers },
+  //     );
+  //     setTypeValues(types.data.data);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   const handleTemplate = (e) => {
     setAsideObject({ ...asideObject, description: template });
@@ -72,92 +109,47 @@ const Board = (data) => {
   };
 
   // Post template with aside_save
-  const postTemplate = async () => {
-    try {
-      // Await var idi
-      await axios.post(
-        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
-        {
-          id: asideBody.id,
-          data: [
-            {
-              field: "description",
-              value: asideObject.description,
-            },
-          ],
-        },
-        { headers },
-      );
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const postTemplate = async () => {
+  //   try {
+  //     // Await var idi
+  //     await axios.post(
+  //       "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
+  //       {
+  //         id: asideBody.id,
+  //         data: [
+  //           {
+  //             field: "description",
+  //             value: asideObject.description,
+  //           },
+  //         ],
+  //       },
+  //       { headers },
+  //     );
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   // Post prices with aside_save
-  const postPrices = async (e) => {
-    try {
-      axios.post(
-        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
-        {
-          id: asideBody.id,
-          data: [
-            {
-              field: "prices",
-              value: asideObject.prices,
-            },
-          ],
-        },
-        { headers },
-      );
-    } catch (error) {
-      alert(error);
-    }
-  };
-
-  // POST requests
-  useEffect(() => {
-    const fetchData = async () => {
-      const postApiUrls = [
-        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside",
-        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_object",
-        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_ad",
-        "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_get_description",
-      ];
-      try {
-        const postRequests = postApiUrls.map((url) =>
-          axios.post(url, asideBody, { headers }),
-        );
-        const postResponses = await Promise.all(postRequests);
-        const [asideData, asideObject, asideAd, asideTemplate] = postResponses;
-        setAsideData(asideData.data);
-        setAsideObject(asideObject.data);
-        setAsideAd(asideAd.data);
-        setTemplate(asideTemplate.data.data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-
-    const fetchValues = async () => {
-      try {
-        // Await var idi
-        const types = await axios.post(
-          "https://prog1.4dev.app/api/hs/restapi_v1/chess/get_values",
-          {
-            field: "type_of_price",
-          },
-          { headers },
-        );
-        setTypeValues(types.data.data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-
-    fetchData();
-    fetchValues();
-  }, [asideBody]);
-
+  // const postPrices = async (e) => {
+  //   try {
+  //     axios.post(
+  //       "https://prog1.4dev.app/api/hs/restapi_v1/chess/aside_save",
+  //       {
+  //         id: asideBody.id,
+  //         data: [
+  //           {
+  //             field: "prices",
+  //             value: asideObject.prices,
+  //           },
+  //         ],
+  //       },
+  //       { headers },
+  //     );
+  //   } catch (error) {
+  //     alert(error);
+  //   }
+  // };
   return (
     <div className="board">
       <div className="full-board d-flex">
@@ -165,75 +157,74 @@ const Board = (data) => {
           <div className="board_right-side">
             <div className="board-coefficients d-flex"></div>
             <div className="board-flats">
-              {data.cards?.map((flat, i) => (
+              {data?.cards?.objects[0]?.cards?.map((flat, i) => (
                 <div
                   className={
-                    data.selectedId === "Шахматка"
+                    data.settings.type === "Шахматка"
                       ? "flat_column flat_column-shahmatka d-flex"
                       : "flat_column d-flex"
                   }
+                  style={!data?.settings?.show_card_names ? { alignItems: "center" } : {}}
                 >
-                  {!data.panel && (
-                    <div
-                      className="board-flats_num d-flex"
-                      style={
-                        data.selectedId === "Плитка" ||
-                        data.selectedId === "Плитка+"
-                          ? {
-                              gridTemplateColumns:
-                                "repeat(auto-fill, minmax(50px, 1fr))",
+                  <div
+                    className={data?.settings?.show_card_names ? "board-flats_num d-flex" : ""}
+                    style={
+                      data.settings.type === "Плитка" ||
+                      data.settings.type === "Плитка+"
+                        ? {
+                            gridTemplateColumns:
+                              "repeat(auto-fill, minmax(50px, 1fr))",
+                          }
+                        : {}
+                    }
+                  >
+                    {data?.cards?.objects[0]?.cards?.map(
+                      (num, index) =>
+                        index === i &&
+                        index + 1 <= data?.cards?.objects[0].max_floor &&
+                        data?.cards?.objects[0]?.cards?.length >= data?.cards?.objects[0].min_floor && (
+                          <div
+                            key={index}
+                            id={index}
+                            className="d-flex column j-center"
+                            style={
+                              data.settings.type === "Плитка" ||
+                              data.settings.type === "Плитка+"
+                                ? { alignItems: "center" }
+                                : {}
                             }
-                          : {}
-                      }
-                    >
-                      {data.cards?.map(
-                        (num, index) =>
-                          index === i &&
-                          index + 1 <= data.max_floor &&
-                          data.cards.length >= data.min_floor && (
-                            <div
-                              key={index}
-                              id={index}
-                              className="d-flex column j-center"
-                              style={
-                                data.selectedId === "Плитка" ||
-                                data.selectedId === "Плитка+"
-                                  ? { alignItems: "center" }
-                                  : {}
-                              }
-                            >
-                              <div className="flat-num d-flex j-center a-center">
-                                {data.max_floor - index}
-                              </div>
-                              {data.selectedId === "Шахматка"
-                                ? data.column_names?.map((name, number) => (
-                                    <div
-                                      className="w-full flat_label label_style"
-                                      key={name + i}
-                                    >
-                                      {name}
-                                    </div>
-                                  ))
-                                : null}
+                          >
+                            <div className="flat-num d-flex j-center a-center">
+                              {data?.cards?.objects[0].max_floor - index}
                             </div>
-                          ),
-                      )}
-                    </div>
-                  )}
+                            {data.settings.type === "Шахматка"
+                              ? data?.cards?.objects[0]?.column_names?.map((name, number) => (
+                                  <div
+                                    className={data?.settings?.show_card_names ? "w-full flat_label label_style" : "hideCardNames"}
+                                    key={name + i}
+                                  >
+                                    {name}
+                                  </div>
+                                ))
+                              : null}
+                          </div>
+                        ),
+                    )}
+                  </div>
                   <div className="d-flex column">
                     <div className="d-flex column">
-                      {data.selectedId === "Шахматка" ? (
+                      {data?.settings.type === "Шахматка" ? (
                         <div className="d-flex flat_column">
                           {i === 0 && (
                             <>
-                              {data.coefficients?.map((coefficient) => (
+                              {data?.cards?.objects[0]?.coefficients?.map((coefficient) => (
                                 <div className="d-flex">
                                   <div className="coefficient d-flex column a-center j-center">
                                     <div className="coef_value">
-                                      {coefficient.value}
+                                      {coefficient?.value}
                                     </div>
                                     <div className="coef_cost">
-                                      {coefficient.base_cost}
+                                      {coefficient?.base_cost}
                                     </div>
                                   </div>
                                 </div>
@@ -241,10 +232,10 @@ const Board = (data) => {
                               <div className="coefficient d-flex column a-center j-center">
                                 <div className="coef_label">Всего:</div>
                                 <div className="coef_label">
-                                  {data.total_coefficient}
+                                  {data?.cards?.objects[0]?.total_coefficient}
                                 </div>
                                 <div className="coef_label">
-                                  {data.total_base_cost}
+                                  {data?.cards?.objects[0]?.total_base_cost}
                                 </div>
                               </div>
                             </>
@@ -252,34 +243,41 @@ const Board = (data) => {
                         </div>
                       ) : i === 0 ? (
                         <p style={{ paddingBottom: 20 }}>
-                          Секция {data.section}
+                          Секция {data.section.name}
                         </p>
                       ) : null}
                       <div className="flat_column d-flex">
                         {flat?.map(
                           (elem, i) =>
-                            i + 1 <= data.max_on_floor && (
+                            i + 1 <= data?.cards?.objects[0].max_on_floor && (
                               <Flat
                                 key={i}
-                                selectedId={data.selectedId}
+                                legend={data.legend}
+                                selectedId={data.settings.type}
                                 setAsideBody={setAsideBody}
-                                coloredBg={data.coloredBg}
+                                coloredBg={data?.settings?.colored_background}
+                                // fetchData={fetchData}
+                                // fetchValues={fetchValues}
+                                currentStatus={data?.filters?.status}
+                                minArea={data?.filters?.total_area_max}
+                                maxArea={data?.filters?.total_area_min}
+                                minCost={data?.filters?.cost_min}
+                                maxCost={data?.filters?.cost_max}
+                                rooms={data.rooms}
+                                setShowDetails={setShowDetails}
                                 {...elem}
-                                onClick={(e) => {
-                                  setShowDetails(true);
-                                }}
                               />
                             ),
                         )}
-                        {(data.showTotal && data.selectedId === "Плитка") ||
-                          (data.selectedId === "Плитка+" ? null : (
-                            <div className="total_elem d-flex column a-center j-center">
-                              {data.totals.horizontal &&
-                                data.totals.horizontal?.map(
+                        {(data?.settings?.show_total && data.settings.type === "Плитка") ||
+                          (data.settings.type === "Плитка+" ? null : (
+                            <div className="total_elem d-flex column a-center">
+                              {data.cards.objects[0].totals.horizontal &&
+                                data.cards.objects[0].totals.horizontal?.map(
                                   (elem, index) =>
                                     index === i &&
-                                    index + 1 <= data.max_floor &&
-                                    data.cards.length >= data.min_floor &&
+                                    index + 1 <= data?.cards?.objects[0].max_floor &&
+                                    data?.cards?.objects[0]?.cards?.length >= data?.cards?.objects[0].min_floor &&
                                     elem?.map((e) => (
                                       <div
                                         key={index}
@@ -287,7 +285,7 @@ const Board = (data) => {
                                         className="d-flex column j-center"
                                       >
                                         <div
-                                          className="w-full flat_label"
+                                          className="w-full flat_label h-20"
                                           key={e}
                                         >
                                           {e}
@@ -299,20 +297,20 @@ const Board = (data) => {
                           ))}
                       </div>
                     </div>
-                    {data.selectedId === "Плитка" ||
-                    data.selectedId === "Плитка+" ? null : (
+                    {data.settings.type === "Плитка" ||
+                    data.settings.type === "Плитка+" ? null : (
                       <div className="total_verticals d-flex">
-                        {i + 1 === data.max_floor &&
-                          data.totals?.vertical?.map((elem) => (
+                        {i + 1 === data?.cards?.objects[0]?.max_floor &&
+                          data?.cards?.objects[0]?.totals?.vertical?.map((elem) => (
                             <div className="vertical d-flex column a-center j-center">
                               {elem.map((e) => (
                                 <div>{e}</div>
                               ))}
                             </div>
                           ))}
-                        {i + 1 === data.max_floor && (
+                        {i + 1 === data?.cards?.objects[0]?.max_floor && (
                           <div className="vertical d-flex column a-center j-center">
-                            {data.totals?.overall?.map((elem) => (
+                            {data?.cards?.objects[0]?.totals?.overall?.map((elem) => (
                               <div>{elem}</div>
                             ))}
                           </div>
@@ -326,16 +324,19 @@ const Board = (data) => {
           </div>
         </div>
       </div>
-      {showDetails && (
         <BoardElement
+          side={data?.aside}
+          object={data?.aside_object}
+          ad={data?.aside_ad}
           handlePrice={handlePrice}
           handleCost={handleCost}
           handleTypeOfPrice={handleTypeOfPrice}
-          postPrices={postPrices}
+          // postPrices={postPrices}
           typeValues={typeValues}
           handleTemplate={handleTemplate}
           handleDescription={handleDescription}
-          postTemplate={postTemplate}
+          // postTemplate={postTemplate}
+          showDetails={showDetails}
           setShowDetails={setShowDetails}
           setAsideBody={setAsideBody}
           setAsideData={setAsideData}
@@ -348,9 +349,8 @@ const Board = (data) => {
           {...asideObject}
           {...asideAd}
         />
-      )}
       <button
-        style={data.panel ? { transform: "rotate(180deg)" } : {}}
+        style={data?.settings?.show_card_names ? { transform: "rotate(180deg)" } : {}}
         className="hide_sidePanel"
         onClick={() => data.handleTitleNames()}
       >

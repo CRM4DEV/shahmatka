@@ -8,14 +8,12 @@ import ShowLegend from "./components/ShowLegend";
 const Filters = (props) => {
   return (
     <div className="filters d-flex a-center">
-      <Actions actions={props.actions} />
+      <Actions actions={props?.actions} />
       <Select
         selected="Вид шахматки"
-        selectedId={props.selectedId}
-        types={props.settingTypes}
-        type={props.settingType}
-        onClick={props.onClick}
-        onClickHandleType={props.onClickHandleType}
+        types={props?.settings?.types}
+        type={props?.settings?.type}
+        handleType={props?.handleType}
       />
       <Filter onClikcOpen={props.onClikcOpen} />
       <ShowLegend handleLegend={props.handleLegend} />

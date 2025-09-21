@@ -7,32 +7,20 @@ const Choices = (props) => {
       <Choice
         title="Выбор ЖК"
         post="districts"
-        options={props?.districts}
-        open={props.open}
-        selectedId={props.selectedId}
-        selected={props.selectedDistrict}
-        onClick={props.handleJK}
-        onClickHandleJK={props.onClickHandleJK}
+        options={props?.objects?.districts}
+        handleObject={props.handleDistrict}
       />
       <Choice
         title="Выбор ГП"
-        post="objects"
-        options={props?.objects}
-        open={props.open}
-        selectedId={props.selectedId}
-        selected={props.selectedObject}
-        onClick={props.handleGP}
-        onClickHandleGP={props.onClickHandleGP}
+        post="bildings"
+        options={props?.objects?.bildings}
+        handleObject={props.handleBuilding}
       />
       <Choice
         title="Выбор подъезда"
         post="sections"
-        options={props?.sections}
-        open={props.open}
-        selectedId={props.selectedId}
-        selected={props.section}
-        onClick={props.setSection}
-        handleSection={props.handleSection}
+        options={props?.objects?.sections}
+        handleObject={props.handleSection}
       />
     </div>
   );

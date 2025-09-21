@@ -4,35 +4,25 @@ import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 
 const Choice = (props) => {
+  // const [options, setOptions] = useState();
   const [select, setSelect] = useState(false);
   const [selectedId, setSelectedId] = useState();
   const [selectedValue, setSelectedValue] = useState();
 
   const handleClick = (e) => {
-    props.onClick(e.id);
+    // props.onClick(e.id);
     setSelectedId(e.id);
     setSelectedValue(e.name);
-    if (props.post === "districts") {
-      props.onClickHandleJK(e.id);
-    } else if (props.post === "objects") {
-      props.onClickHandleGP(e.id);
-    } else {
-      props.handleSection(e.id);
-    }
   };
 
   useEffect(() => {
-    props.options?.find(
-      (option) => option.selected === true && handleClick(option),
-    );
-  }, [props.selectedId, props.selected]);
+    props.options?.find((option) => option?.selected && handleClick(option));
+  }, [props.options]);
 
-  useEffect(() => {
-    const selectedOption = props.options?.find(
-      (option) => option.selected === true,
-    );
-    selectedOption && props.onClick(selectedOption.id);
-  }, []);
+  // useEffect(() => {
+  //   setOptions(props.options);
+  //   props.options?.find((option) => option.selected && handleName(option));
+  // }, [props.data.object]);
 
   return (
     <div className="selectAction selectAction2">
@@ -69,6 +59,7 @@ const Choice = (props) => {
             onClick={() => {
               handleClick(option);
               setSelect(false);
+              props.handleObject(option)
             }}
             value={option.name}
           >

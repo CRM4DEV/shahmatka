@@ -3,11 +3,14 @@ import TableElement from "./components/TableElement";
 import TableHeaders from "./components/TableHeaders";
 
 const Table = ({ objects, coloredBg }) => {
+  console.log(objects, "objects")
   return (
     <div className="table">
       <TableHeaders />
       {objects?.map((object) => (
-        <TableElement {...object} coloredBg={coloredBg} />
+        object?.map((elem) => (
+          <TableElement {...elem} coloredBg={coloredBg} />
+        ))
       ))}
     </div>
   );
